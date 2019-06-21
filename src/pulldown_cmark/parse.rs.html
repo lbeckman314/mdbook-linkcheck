@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/pulldown-cmark-0.5.1/src/parse.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>parse.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../pulldown_cmark/index.html'><img src='../../rust-logo.png' alt='logo' width='100'></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/pulldown-cmark-0.5.2/src/parse.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>parse.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../pulldown_cmark/index.html'><img src='../../rust-logo.png' alt='logo' width='100'></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
 <span id="2">   2</span>
 <span id="3">   3</span>
 <span id="4">   4</span>
@@ -2554,6 +2554,127 @@
 <span id="2554">2554</span>
 <span id="2555">2555</span>
 <span id="2556">2556</span>
+<span id="2557">2557</span>
+<span id="2558">2558</span>
+<span id="2559">2559</span>
+<span id="2560">2560</span>
+<span id="2561">2561</span>
+<span id="2562">2562</span>
+<span id="2563">2563</span>
+<span id="2564">2564</span>
+<span id="2565">2565</span>
+<span id="2566">2566</span>
+<span id="2567">2567</span>
+<span id="2568">2568</span>
+<span id="2569">2569</span>
+<span id="2570">2570</span>
+<span id="2571">2571</span>
+<span id="2572">2572</span>
+<span id="2573">2573</span>
+<span id="2574">2574</span>
+<span id="2575">2575</span>
+<span id="2576">2576</span>
+<span id="2577">2577</span>
+<span id="2578">2578</span>
+<span id="2579">2579</span>
+<span id="2580">2580</span>
+<span id="2581">2581</span>
+<span id="2582">2582</span>
+<span id="2583">2583</span>
+<span id="2584">2584</span>
+<span id="2585">2585</span>
+<span id="2586">2586</span>
+<span id="2587">2587</span>
+<span id="2588">2588</span>
+<span id="2589">2589</span>
+<span id="2590">2590</span>
+<span id="2591">2591</span>
+<span id="2592">2592</span>
+<span id="2593">2593</span>
+<span id="2594">2594</span>
+<span id="2595">2595</span>
+<span id="2596">2596</span>
+<span id="2597">2597</span>
+<span id="2598">2598</span>
+<span id="2599">2599</span>
+<span id="2600">2600</span>
+<span id="2601">2601</span>
+<span id="2602">2602</span>
+<span id="2603">2603</span>
+<span id="2604">2604</span>
+<span id="2605">2605</span>
+<span id="2606">2606</span>
+<span id="2607">2607</span>
+<span id="2608">2608</span>
+<span id="2609">2609</span>
+<span id="2610">2610</span>
+<span id="2611">2611</span>
+<span id="2612">2612</span>
+<span id="2613">2613</span>
+<span id="2614">2614</span>
+<span id="2615">2615</span>
+<span id="2616">2616</span>
+<span id="2617">2617</span>
+<span id="2618">2618</span>
+<span id="2619">2619</span>
+<span id="2620">2620</span>
+<span id="2621">2621</span>
+<span id="2622">2622</span>
+<span id="2623">2623</span>
+<span id="2624">2624</span>
+<span id="2625">2625</span>
+<span id="2626">2626</span>
+<span id="2627">2627</span>
+<span id="2628">2628</span>
+<span id="2629">2629</span>
+<span id="2630">2630</span>
+<span id="2631">2631</span>
+<span id="2632">2632</span>
+<span id="2633">2633</span>
+<span id="2634">2634</span>
+<span id="2635">2635</span>
+<span id="2636">2636</span>
+<span id="2637">2637</span>
+<span id="2638">2638</span>
+<span id="2639">2639</span>
+<span id="2640">2640</span>
+<span id="2641">2641</span>
+<span id="2642">2642</span>
+<span id="2643">2643</span>
+<span id="2644">2644</span>
+<span id="2645">2645</span>
+<span id="2646">2646</span>
+<span id="2647">2647</span>
+<span id="2648">2648</span>
+<span id="2649">2649</span>
+<span id="2650">2650</span>
+<span id="2651">2651</span>
+<span id="2652">2652</span>
+<span id="2653">2653</span>
+<span id="2654">2654</span>
+<span id="2655">2655</span>
+<span id="2656">2656</span>
+<span id="2657">2657</span>
+<span id="2658">2658</span>
+<span id="2659">2659</span>
+<span id="2660">2660</span>
+<span id="2661">2661</span>
+<span id="2662">2662</span>
+<span id="2663">2663</span>
+<span id="2664">2664</span>
+<span id="2665">2665</span>
+<span id="2666">2666</span>
+<span id="2667">2667</span>
+<span id="2668">2668</span>
+<span id="2669">2669</span>
+<span id="2670">2670</span>
+<span id="2671">2671</span>
+<span id="2672">2672</span>
+<span id="2673">2673</span>
+<span id="2674">2674</span>
+<span id="2675">2675</span>
+<span id="2676">2676</span>
+<span id="2677">2677</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">// Copyright 2017 Google Inc. All rights reserved.</span>
 <span class="comment">//</span>
@@ -2708,12 +2829,11 @@
 
     <span class="comment">// repeats, can_open, can_close</span>
     <span class="ident">MaybeEmphasis</span>(<span class="ident">usize</span>, <span class="ident">bool</span>, <span class="ident">bool</span>),
-    <span class="ident">MaybeCode</span>(<span class="ident">usize</span>), <span class="comment">// number of backticks</span>
+    <span class="ident">MaybeCode</span>(<span class="ident">usize</span>, <span class="ident">bool</span>), <span class="comment">// number of backticks, preceeded by backslash</span>
     <span class="ident">MaybeHtml</span>,
     <span class="ident">MaybeLinkOpen</span>,
     <span class="ident">MaybeLinkClose</span>,
     <span class="ident">MaybeImage</span>,
-    <span class="ident">Backslash</span>,
 
     <span class="comment">// These are inline items after resolution.</span>
     <span class="ident">Emphasis</span>,
@@ -2751,7 +2871,7 @@
 <span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">ItemBody</span> {
     <span class="kw">fn</span> <span class="ident">is_inline</span>(<span class="kw-2">&amp;</span><span class="self">self</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
         <span class="kw">match</span> <span class="kw-2">*</span><span class="self">self</span> {
-            <span class="ident">ItemBody</span>::<span class="ident">MaybeEmphasis</span>(..) <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeHtml</span> <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="kw">_</span>)
+            <span class="ident">ItemBody</span>::<span class="ident">MaybeEmphasis</span>(..) <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeHtml</span> <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(..)
             <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeLinkOpen</span> <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeLinkClose</span> <span class="op">|</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeImage</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
             <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>,
         }
@@ -2762,6 +2882,17 @@
     <span class="kw">fn</span> <span class="ident">default</span>() <span class="op">-&gt;</span> <span class="self">Self</span> {
         <span class="ident">ItemBody</span>::<span class="ident">Root</span>
     }
+}
+
+<span class="doccomment">/// Scanning modes for `Parser`&#39;s `parse_line` method.</span>
+<span class="attribute">#[<span class="ident">derive</span>(<span class="ident">PartialEq</span>, <span class="ident">Eq</span>, <span class="ident">Copy</span>, <span class="ident">Clone</span>)]</span>
+<span class="kw">enum</span> <span class="ident">TableParseMode</span> {
+    <span class="doccomment">/// Inside a paragraph, scanning for table headers.</span>
+    <span class="ident">Scan</span>,
+    <span class="doccomment">/// Inside a table.</span>
+    <span class="ident">Active</span>,
+    <span class="doccomment">/// Inside a paragraph, not scanning for table headers.</span>
+    <span class="ident">Disabled</span>,
 }
 
 <span class="doccomment">/// State for the first parsing pass.</span>
@@ -2775,6 +2906,7 @@
     <span class="ident">last_line_blank</span>: <span class="ident">bool</span>,
     <span class="ident">allocs</span>: <span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>,
     <span class="ident">options</span>: <span class="ident">Options</span>,
+    <span class="ident">list_nesting</span>: <span class="ident">usize</span>,
 }
 
 <span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">FirstPass</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
@@ -2786,7 +2918,10 @@
         <span class="kw">let</span> <span class="ident">begin_list_item</span> <span class="op">=</span> <span class="bool-val">false</span>;
         <span class="kw">let</span> <span class="ident">last_line_blank</span> <span class="op">=</span> <span class="bool-val">false</span>;
         <span class="kw">let</span> <span class="ident">allocs</span> <span class="op">=</span> <span class="ident">Allocations</span>::<span class="ident">new</span>();
-        <span class="ident">FirstPass</span> { <span class="ident">text</span>, <span class="ident">tree</span>, <span class="ident">begin_list_item</span>, <span class="ident">last_line_blank</span>, <span class="ident">allocs</span>, <span class="ident">options</span> }
+        <span class="ident">FirstPass</span> {
+            <span class="ident">text</span>, <span class="ident">tree</span>, <span class="ident">begin_list_item</span>, <span class="ident">last_line_blank</span>,
+            <span class="ident">allocs</span>, <span class="ident">options</span>, <span class="ident">list_nesting</span>: <span class="number">0</span>
+        }
     }
 
     <span class="kw">fn</span> <span class="ident">run</span>(<span class="kw-2">mut</span> <span class="self">self</span>) <span class="op">-&gt;</span> (<span class="ident">Tree</span><span class="op">&lt;</span><span class="ident">Item</span><span class="op">&gt;</span>, <span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) {
@@ -2809,17 +2944,17 @@
         <span class="kw">for</span> <span class="kw">_</span> <span class="kw">in</span> <span class="ident">i</span>..<span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">spine_len</span>() {
             <span class="self">self</span>.<span class="ident">pop</span>(<span class="ident">start_ix</span>);
         }
-
-        <span class="comment">// finish footnote if it&#39;s still open and was preceeded by blank line</span>
-        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">node_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">peek_up</span>() {
-            <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">FootnoteDefinition</span>(..) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">node_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                <span class="kw">if</span> <span class="self">self</span>.<span class="ident">last_line_blank</span> {
-                    <span class="self">self</span>.<span class="ident">pop</span>(<span class="ident">start_ix</span>);
-                }
-            }
-        }
         
         <span class="kw">if</span> <span class="self">self</span>.<span class="ident">options</span>.<span class="ident">contains</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_FOOTNOTES</span>) {
+            <span class="comment">// finish footnote if it&#39;s still open and was preceeded by blank line</span>
+            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">node_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">peek_up</span>() {
+                <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">FootnoteDefinition</span>(..) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">node_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
+                    <span class="kw">if</span> <span class="self">self</span>.<span class="ident">last_line_blank</span> {
+                        <span class="self">self</span>.<span class="ident">pop</span>(<span class="ident">start_ix</span>);
+                    }
+                }
+            }
+
             <span class="comment">// Footnote definitions of the form</span>
             <span class="comment">// [^bar]:</span>
             <span class="comment">// * anything really</span>
@@ -2834,15 +2969,7 @@
         <span class="comment">// Process new containers</span>
         <span class="kw">loop</span> {
             <span class="kw">let</span> <span class="ident">container_start</span> <span class="op">=</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
-            <span class="kw">if</span> <span class="ident">line_start</span>.<span class="ident">scan_blockquote_marker</span>() {
-                <span class="self">self</span>.<span class="ident">finish_list</span>(<span class="ident">start_ix</span>);
-                <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
-                    <span class="ident">start</span>: <span class="ident">container_start</span>,
-                    <span class="ident">end</span>: <span class="number">0</span>, <span class="comment">// will get set later</span>
-                    <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">BlockQuote</span>,
-                });
-                <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
-            } <span class="kw">else</span> <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">ch</span>, <span class="ident">index</span>, <span class="ident">indent</span>)) <span class="op">=</span> <span class="ident">line_start</span>.<span class="ident">scan_list_marker</span>() {
+            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">ch</span>, <span class="ident">index</span>, <span class="ident">indent</span>)) <span class="op">=</span> <span class="ident">line_start</span>.<span class="ident">scan_list_marker</span>() {
                 <span class="kw">let</span> <span class="ident">after_marker_index</span> <span class="op">=</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
                 <span class="self">self</span>.<span class="ident">continue_list</span>(<span class="ident">container_start</span>, <span class="ident">ch</span>, <span class="ident">index</span>);
                 <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
@@ -2864,8 +2991,15 @@
                         });
                     }
                 }
-            }
-            <span class="kw">else</span> {
+            } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">line_start</span>.<span class="ident">scan_blockquote_marker</span>() {
+                <span class="self">self</span>.<span class="ident">finish_list</span>(<span class="ident">start_ix</span>);
+                <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
+                    <span class="ident">start</span>: <span class="ident">container_start</span>,
+                    <span class="ident">end</span>: <span class="number">0</span>, <span class="comment">// will get set later</span>
+                    <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">BlockQuote</span>,
+                });
+                <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
+            } <span class="kw">else</span> {
                 <span class="kw">break</span>;
             }
         }
@@ -2901,34 +3035,27 @@
             <span class="kw">return</span> <span class="self">self</span>.<span class="ident">parse_indented_code_block</span>(<span class="ident">ix</span>, <span class="ident">remaining_space</span>);
         }
 
+        <span class="kw">let</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
 
         <span class="comment">// HTML Blocks</span>
-
-        <span class="comment">// Start scanning at the first nonspace character, but don&#39;t advance `ix` yet because any</span>
-        <span class="comment">// spaces present before the HTML block begins should be preserved.</span>
-        <span class="kw">let</span> <span class="ident">nonspace_ix</span> <span class="op">=</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
-
-        <span class="kw">if</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>()[<span class="ident">nonspace_ix</span>] <span class="op">==</span> <span class="string">b&#39;&lt;&#39;</span> {
+        <span class="kw">if</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>()[<span class="ident">ix</span>] <span class="op">==</span> <span class="string">b&#39;&lt;&#39;</span> {
             <span class="comment">// Types 1-5 are all detected by one function and all end with the same</span>
             <span class="comment">// pattern</span>
-            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">html_end_tag_ix</span>) <span class="op">=</span> <span class="ident">get_html_end_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">nonspace_ix</span>..]) {
+            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">html_end_tag_ix</span>) <span class="op">=</span> <span class="ident">get_html_end_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)..]) {
                 <span class="kw">return</span> <span class="self">self</span>.<span class="ident">parse_html_block_type_1_to_5</span>(<span class="ident">ix</span>, <span class="ident">html_end_tag_ix</span>, <span class="ident">remaining_space</span>);
             }
 
             <span class="comment">// Detect type 6</span>
-            <span class="kw">let</span> <span class="ident">possible_tag</span> <span class="op">=</span> <span class="ident">scan_html_block_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">nonspace_ix</span>..]).<span class="number">1</span>;
+            <span class="kw">let</span> <span class="ident">possible_tag</span> <span class="op">=</span> <span class="ident">scan_html_block_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)..]).<span class="number">1</span>;
             <span class="kw">if</span> <span class="ident">is_html_tag</span>(<span class="ident">possible_tag</span>) {
                 <span class="kw">return</span> <span class="self">self</span>.<span class="ident">parse_html_block_type_6_or_7</span>(<span class="ident">ix</span>, <span class="ident">remaining_space</span>);
             }
 
             <span class="comment">// Detect type 7</span>
-            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">_html_bytes</span>) <span class="op">=</span> <span class="ident">scan_html_type_7</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">nonspace_ix</span>..]) {
+            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">_html_bytes</span>) <span class="op">=</span> <span class="ident">scan_html_type_7</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)..]) {
                 <span class="kw">return</span> <span class="self">self</span>.<span class="ident">parse_html_block_type_6_or_7</span>(<span class="ident">ix</span>, <span class="ident">remaining_space</span>);
             }
         }
-
-        <span class="comment">// Advance `ix` after HTML blocks have been scanned</span>
-        <span class="kw">let</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
 
         <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="ident">n</span>) <span class="op">=</span> <span class="ident">scan_hrule</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]) {
             <span class="kw">return</span> <span class="self">self</span>.<span class="ident">parse_hrule</span>(<span class="ident">n</span>, <span class="ident">ix</span>);
@@ -2954,9 +3081,8 @@
     <span class="doccomment">/// Assumptions: current focus is a table element and the table header</span>
     <span class="doccomment">/// matches the separator line (same number of columns).</span>
     <span class="kw">fn</span> <span class="ident">parse_table</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">table_cols</span>: <span class="ident">usize</span>, <span class="ident">head_start</span>: <span class="ident">usize</span>, <span class="ident">body_start</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="ident">usize</span> {
-        <span class="comment">// parse header. this shouldn&#39;t fail because we (should have) made sure the table</span>
-        <span class="comment">// header is ok</span>
-        <span class="kw">let</span> (<span class="ident">_sep_start</span>, <span class="ident">thead_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_table_row</span>(<span class="ident">head_start</span>, <span class="ident">table_cols</span>).<span class="ident">unwrap</span>();
+        <span class="comment">// parse header. this shouldn&#39;t fail because we made sure the table header is ok</span>
+        <span class="kw">let</span> (<span class="ident">_sep_start</span>, <span class="ident">thead_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_table_row_inner</span>(<span class="ident">head_start</span>, <span class="ident">table_cols</span>);
         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">thead_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">TableHead</span>;
 
         <span class="comment">// parse body</span>
@@ -2969,18 +3095,12 @@
         <span class="ident">ix</span>
     }
 
-    <span class="doccomment">/// Returns first offset after the row and the tree index of the row.</span>
-    <span class="kw">fn</span> <span class="ident">parse_table_row</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">row_cells</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">TreeIndex</span>)<span class="op">&gt;</span> {
+    <span class="doccomment">/// Call this when containers are taken care of.</span>
+    <span class="doccomment">/// Returns bytes scanned, row_ix</span>
+    <span class="kw">fn</span> <span class="ident">parse_table_row_inner</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">row_cells</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> (<span class="ident">usize</span>, <span class="ident">TreeIndex</span>) {
         <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
-        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]);
-        <span class="kw">let</span> <span class="ident">_n_containers</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>);
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">cells</span> <span class="op">=</span> <span class="number">0</span>;
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">final_cell_ix</span> <span class="op">=</span> <span class="prelude-val">None</span>;
-        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
-
-        <span class="kw">if</span> <span class="ident">scan_paragraph_interrupt</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]) {
-            <span class="kw">return</span> <span class="prelude-val">None</span>;
-        }
 
         <span class="kw">let</span> <span class="ident">row_ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
             <span class="ident">start</span>: <span class="ident">ix</span>,
@@ -3004,8 +3124,14 @@
                 <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">TableCell</span>,
             });
             <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
-            <span class="kw">let</span> (<span class="ident">next_ix</span>, <span class="ident">_brk</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="bool-val">true</span>);
-            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cell_ix</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="ident">next_ix</span>;
+            <span class="kw">let</span> (<span class="ident">next_ix</span>, <span class="ident">_brk</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="ident">TableParseMode</span>::<span class="ident">Active</span>);
+            <span class="kw">let</span> <span class="ident">trailing_whitespace</span> <span class="op">=</span> <span class="ident">scan_rev_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[..<span class="ident">next_ix</span>], <span class="ident">is_ascii_whitespace</span>);
+
+            <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">cur_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">cur</span>() {
+                <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">-=</span> <span class="ident">trailing_whitespace</span>;
+            }
+            
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cell_ix</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="ident">next_ix</span> <span class="op">-</span> <span class="ident">trailing_whitespace</span>;
             <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">pop</span>();
 
             <span class="ident">ix</span> <span class="op">=</span> <span class="ident">next_ix</span>;
@@ -3033,6 +3159,25 @@
         }
 
         <span class="self">self</span>.<span class="ident">pop</span>(<span class="ident">ix</span>);
+
+        (<span class="ident">ix</span>, <span class="ident">row_ix</span>)
+    }
+
+    <span class="doccomment">/// Returns first offset after the row and the tree index of the row.</span>
+    <span class="kw">fn</span> <span class="ident">parse_table_row</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">row_cells</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">TreeIndex</span>)<span class="op">&gt;</span> {
+        <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]);
+        <span class="kw">let</span> <span class="ident">containers</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>);
+        <span class="kw">if</span> <span class="ident">containers</span> <span class="op">!=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">spine_len</span>() {
+            <span class="kw">return</span> <span class="prelude-val">None</span>;
+        }
+        <span class="ident">line_start</span>.<span class="ident">scan_all_space</span>();
+        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
+        <span class="kw">if</span> <span class="ident">scan_paragraph_interrupt</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]) {
+            <span class="kw">return</span> <span class="prelude-val">None</span>;
+        }
+
+        <span class="kw">let</span> (<span class="ident">ix</span>, <span class="ident">row_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_table_row_inner</span>(<span class="ident">ix</span>, <span class="ident">row_cells</span>);
         <span class="prelude-val">Some</span>((<span class="ident">ix</span>, <span class="ident">row_ix</span>))
     }
 
@@ -3048,8 +3193,13 @@
 
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">start_ix</span>;
         <span class="kw">loop</span> {
-            <span class="kw">let</span> (<span class="ident">next_ix</span>, <span class="ident">brk</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="bool-val">false</span>);
-
+            <span class="kw">let</span> <span class="ident">scan_mode</span> <span class="op">=</span> <span class="kw">if</span> <span class="self">self</span>.<span class="ident">options</span>.<span class="ident">contains</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_TABLES</span>) <span class="op">&amp;&amp;</span> <span class="ident">ix</span> <span class="op">==</span> <span class="ident">start_ix</span> {
+                <span class="ident">TableParseMode</span>::<span class="ident">Scan</span>
+            } <span class="kw">else</span> {
+                <span class="ident">TableParseMode</span>::<span class="ident">Disabled</span>
+            };
+            <span class="kw">let</span> (<span class="ident">next_ix</span>, <span class="ident">brk</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="ident">scan_mode</span>);
+            
             <span class="comment">// break out when we find a table</span>
             <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">Item</span> { <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">Table</span>(<span class="ident">alignment_ix</span>), <span class="ident">start</span>, <span class="ident">end</span> }) <span class="op">=</span> <span class="ident">brk</span> {
                 <span class="kw">let</span> <span class="ident">table_cols</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">allocs</span>[<span class="ident">alignment_ix</span>].<span class="ident">len</span>();
@@ -3081,7 +3231,7 @@
                 }
                 <span class="comment">// first check for non-empty lists, then for other interrupts    </span>
                 <span class="kw">let</span> <span class="ident">suffix</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix_new</span>..];
-                <span class="kw">if</span> <span class="self">self</span>.<span class="ident">interrupt_paragraph_by_list</span>(<span class="ident">suffix</span>) <span class="op">||</span> <span class="ident">scan_paragraph_interrupt</span>(<span class="ident">suffix</span>) {
+                <span class="kw">if</span> <span class="self">self</span>.<span class="ident">interrupt_paragraph_by_list</span>(<span class="ident">suffix</span>) <span class="op">||</span> <span class="ident">scan_paragraph_interrupt</span>(<span class="ident">suffix</span>)  {
                     <span class="kw">break</span>;
                 }
             }
@@ -3099,7 +3249,7 @@
     <span class="doccomment">/// Parse a line of input, appending text and items to tree.</span>
     <span class="doccomment">///</span>
     <span class="doccomment">/// Returns: index after line and an item representing the break.</span>
-    <span class="kw">fn</span> <span class="ident">parse_line</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">start</span>: <span class="ident">usize</span>, <span class="ident">inside_table</span>: <span class="ident">bool</span>) <span class="op">-&gt;</span> (<span class="ident">usize</span>, <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">Item</span><span class="op">&gt;</span>) {
+    <span class="kw">fn</span> <span class="ident">parse_line</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">start</span>: <span class="ident">usize</span>, <span class="ident">mode</span>: <span class="ident">TableParseMode</span>) <span class="op">-&gt;</span> (<span class="ident">usize</span>, <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">Item</span><span class="op">&gt;</span>) {
         <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">pipes</span> <span class="op">=</span> <span class="number">0</span>;
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">last_pipe_ix</span> <span class="op">=</span> <span class="ident">start</span>;
@@ -3108,14 +3258,41 @@
         <span class="kw">let</span> (<span class="ident">final_ix</span>, <span class="ident">brk</span>) <span class="op">=</span> <span class="ident">iterate_special_bytes</span>(<span class="ident">bytes</span>, <span class="ident">start</span>, <span class="op">|</span><span class="ident">ix</span>, <span class="ident">byte</span><span class="op">|</span> {
             <span class="kw">match</span> <span class="ident">byte</span> {
                 <span class="string">b&#39;\n&#39;</span> <span class="op">|</span> <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> {
-                    <span class="kw">if</span> <span class="ident">inside_table</span> {
+                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TableParseMode</span>::<span class="ident">Active</span> <span class="op">=</span> <span class="ident">mode</span> {
                         <span class="kw">return</span> <span class="ident">LoopInstruction</span>::<span class="ident">BreakAtWith</span>(<span class="ident">ix</span>, <span class="prelude-val">None</span>);
                     }
 
                     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">ix</span>;
-                    <span class="kw">let</span> <span class="ident">eol_bytes</span> <span class="op">=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]).<span class="ident">unwrap_or</span>(<span class="number">0</span>);
+                    <span class="kw">let</span> <span class="ident">eol_bytes</span> <span class="op">=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]).<span class="ident">unwrap</span>();
+                    <span class="kw">if</span> <span class="ident">mode</span> <span class="op">==</span> <span class="ident">TableParseMode</span>::<span class="ident">Scan</span> <span class="op">&amp;&amp;</span> <span class="ident">pipes</span> <span class="op">&gt;</span> <span class="number">0</span> {
+                        <span class="comment">// check if we may be parsing a table</span>
+                        <span class="kw">let</span> <span class="ident">next_line_ix</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">eol_bytes</span>;
+                        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">next_line_ix</span>..]);
+                        <span class="kw">if</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>) <span class="op">==</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">spine_len</span>() {
+                            <span class="kw">let</span> <span class="ident">table_head_ix</span> <span class="op">=</span> <span class="ident">next_line_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
+                            <span class="kw">let</span> (<span class="ident">table_head_bytes</span>, <span class="ident">alignment</span>) <span class="op">=</span> <span class="ident">scan_table_head</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">table_head_ix</span>..]);
+
+                            <span class="kw">if</span> <span class="ident">table_head_bytes</span> <span class="op">&gt;</span> <span class="number">0</span> {
+                                <span class="comment">// computing header count from number of pipes</span>
+                                <span class="kw">let</span> <span class="ident">header_count</span> <span class="op">=</span> <span class="ident">count_header_cols</span>(<span class="ident">bytes</span>, <span class="ident">pipes</span>, <span class="ident">start</span>, <span class="ident">last_pipe_ix</span>);
+
+                                <span class="comment">// make sure they match the number of columns we find in separator line</span>
+                                <span class="kw">if</span> <span class="ident">alignment</span>.<span class="ident">len</span>() <span class="op">==</span> <span class="ident">header_count</span> {
+                                    <span class="kw">let</span> <span class="ident">alignment_ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">allocs</span>.<span class="ident">allocate_alignment</span>(<span class="ident">alignment</span>);
+                                    <span class="kw">let</span> <span class="ident">end_ix</span> <span class="op">=</span> <span class="ident">table_head_ix</span> <span class="op">+</span> <span class="ident">table_head_bytes</span>;
+                                    <span class="kw">return</span> <span class="ident">LoopInstruction</span>::<span class="ident">BreakAtWith</span>(<span class="ident">end_ix</span>, <span class="prelude-val">Some</span>(<span class="ident">Item</span> {
+                                        <span class="ident">start</span>: <span class="ident">i</span>,
+                                        <span class="ident">end</span>: <span class="ident">end_ix</span>, <span class="comment">// must update later</span>
+                                        <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">Table</span>(<span class="ident">alignment_ix</span>),
+                                    }));
+                                }
+                            }
+                        }
+                    }
+
                     <span class="kw">let</span> <span class="ident">end_ix</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">eol_bytes</span>;
-                    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">ix</span> <span class="op">-</span> <span class="number">1</span>) <span class="op">==</span> <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="string">b&#39;\\&#39;</span>) <span class="op">&amp;&amp;</span> <span class="ident">end_ix</span> <span class="op">&lt;</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">len</span>() {
+                    <span class="kw">let</span> <span class="ident">trailing_backslashes</span> <span class="op">=</span> <span class="ident">scan_rev_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[..<span class="ident">ix</span>], <span class="op">|</span><span class="ident">b</span><span class="op">|</span> <span class="ident">b</span> <span class="op">==</span> <span class="string">b&#39;\\&#39;</span>);
+                    <span class="kw">if</span> <span class="ident">trailing_backslashes</span> <span class="op">%</span> <span class="number">2</span> <span class="op">==</span> <span class="number">1</span> <span class="op">&amp;&amp;</span> <span class="ident">end_ix</span> <span class="op">&lt;</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">len</span>() {
                         <span class="ident">i</span> <span class="op">-=</span> <span class="number">1</span>;
                         <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">begin_text</span>, <span class="ident">i</span>);
                         <span class="kw">return</span> <span class="ident">LoopInstruction</span>::<span class="ident">BreakAtWith</span>(<span class="ident">end_ix</span>, <span class="prelude-val">Some</span>(<span class="ident">Item</span> {
@@ -3124,10 +3301,7 @@
                             <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">HardBreak</span>,
                         }));
                     }
-                    <span class="kw">let</span> <span class="ident">trailing_whitespace</span> <span class="op">=</span> <span class="ident">bytes</span>[..<span class="ident">ix</span>].<span class="ident">iter</span>()
-                        .<span class="ident">rev</span>()
-                        .<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">is_ascii_whitespace_no_nl</span>(<span class="ident">b</span>))
-                        .<span class="ident">count</span>();
+                    <span class="kw">let</span> <span class="ident">trailing_whitespace</span> <span class="op">=</span> <span class="ident">scan_rev_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[..<span class="ident">ix</span>], <span class="ident">is_ascii_whitespace_no_nl</span>);
                     <span class="kw">if</span> <span class="ident">trailing_whitespace</span> <span class="op">&gt;=</span> <span class="number">2</span> {
                         <span class="ident">i</span> <span class="op">-=</span> <span class="ident">trailing_whitespace</span>;
                         <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">begin_text</span>, <span class="ident">i</span>);
@@ -3136,30 +3310,6 @@
                             <span class="ident">end</span>: <span class="ident">end_ix</span>,
                             <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">HardBreak</span>,
                         }));
-                    }
-                    <span class="kw">if</span> <span class="self">self</span>.<span class="ident">options</span>.<span class="ident">contains</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_TABLES</span>) <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="ident">inside_table</span> <span class="op">&amp;&amp;</span> <span class="ident">pipes</span> <span class="op">&gt;</span> <span class="number">0</span> {
-                        <span class="comment">// check if we may be parsing a table</span>
-                        <span class="kw">let</span> <span class="ident">next_line_ix</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">eol_bytes</span>;
-                        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">next_line_ix</span>..]);
-                        <span class="kw">let</span> <span class="ident">_n_containers</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>);
-                        <span class="kw">let</span> <span class="ident">table_head_ix</span> <span class="op">=</span> <span class="ident">next_line_ix</span> <span class="op">+</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
-                        <span class="kw">let</span> (<span class="ident">table_head_bytes</span>, <span class="ident">alignment</span>) <span class="op">=</span> <span class="ident">scan_table_head</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">table_head_ix</span>..]);
-
-                        <span class="kw">if</span> <span class="ident">table_head_bytes</span> <span class="op">&gt;</span> <span class="number">0</span> {
-                            <span class="comment">// computing header count from number of pipes</span>
-                            <span class="kw">let</span> <span class="ident">header_count</span> <span class="op">=</span> <span class="ident">count_header_cols</span>(<span class="ident">bytes</span>, <span class="ident">pipes</span>, <span class="ident">start</span>, <span class="ident">last_pipe_ix</span>);
-
-                            <span class="comment">// make sure they match the number of columns we find in separator line</span>
-                            <span class="kw">if</span> <span class="ident">alignment</span>.<span class="ident">len</span>() <span class="op">==</span> <span class="ident">header_count</span> {
-                                <span class="kw">let</span> <span class="ident">alignment_ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">allocs</span>.<span class="ident">allocate_alignment</span>(<span class="ident">alignment</span>);
-                                <span class="kw">let</span> <span class="ident">end_ix</span> <span class="op">=</span> <span class="ident">table_head_ix</span> <span class="op">+</span> <span class="ident">table_head_bytes</span>;
-                                <span class="kw">return</span> <span class="ident">LoopInstruction</span>::<span class="ident">BreakAtWith</span>(<span class="ident">end_ix</span>, <span class="prelude-val">Some</span>(<span class="ident">Item</span> {
-                                    <span class="ident">start</span>: <span class="ident">i</span>,
-                                    <span class="ident">end</span>: <span class="ident">end_ix</span>, <span class="comment">// must update later</span>
-                                    <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">Table</span>(<span class="ident">alignment_ix</span>),
-                                }));
-                            }
-                        }
                     }
                         
                     <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">begin_text</span>, <span class="ident">ix</span>);
@@ -3172,15 +3322,19 @@
                 <span class="string">b&#39;\\&#39;</span> <span class="op">=&gt;</span> {
                     <span class="kw">if</span> <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span> <span class="op">&lt;</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">len</span>() <span class="op">&amp;&amp;</span> <span class="ident">is_ascii_punctuation</span>(<span class="ident">bytes</span>[<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>]) {
                         <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">begin_text</span>, <span class="ident">ix</span>);
-                        <span class="kw">if</span> <span class="op">!</span><span class="ident">inside_table</span> <span class="op">||</span> <span class="ident">bytes</span>[<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>] <span class="op">!=</span> <span class="string">b&#39;|&#39;</span> {
+                        <span class="kw">if</span> <span class="ident">bytes</span>[<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>] <span class="op">==</span> <span class="string">b&#39;`&#39;</span> {
+                            <span class="kw">let</span> <span class="ident">count</span> <span class="op">=</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">ix</span> <span class="op">+</span> <span class="number">2</span>)..], <span class="string">b&#39;`&#39;</span>);
                             <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
-                                <span class="ident">start</span>: <span class="ident">ix</span>,
-                                <span class="ident">end</span>: <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>,
-                                <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">Backslash</span>,
+                                <span class="ident">start</span>: <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>,
+                                <span class="ident">end</span>: <span class="ident">ix</span> <span class="op">+</span> <span class="ident">count</span> <span class="op">+</span> <span class="number">1</span>,
+                                <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="ident">count</span>, <span class="bool-val">true</span>),
                             });
+                            <span class="ident">begin_text</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">count</span>;
+                            <span class="ident">LoopInstruction</span>::<span class="ident">ContinueAndSkip</span>(<span class="ident">count</span>)
+                        } <span class="kw">else</span> {
+                            <span class="ident">begin_text</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>;
+                            <span class="ident">LoopInstruction</span>::<span class="ident">ContinueAndSkip</span>(<span class="number">1</span>)
                         }
-                        <span class="ident">begin_text</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>;
-                        <span class="ident">LoopInstruction</span>::<span class="ident">ContinueAndSkip</span>(<span class="kw">if</span> <span class="ident">bytes</span>[<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>] <span class="op">==</span> <span class="string">b&#39;`&#39;</span> { <span class="number">0</span> } <span class="kw">else</span> { <span class="number">1</span> })
                     } <span class="kw">else</span> {
                         <span class="ident">LoopInstruction</span>::<span class="ident">ContinueAndSkip</span>(<span class="number">0</span>)
                     }
@@ -3207,11 +3361,11 @@
                 }
                 <span class="string">b&#39;`&#39;</span> <span class="op">=&gt;</span> {
                     <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">begin_text</span>, <span class="ident">ix</span>);
-                    <span class="kw">let</span> <span class="ident">count</span> <span class="op">=</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span><span class="op">+</span><span class="number">1</span>..], <span class="string">b&#39;`&#39;</span>);
+                    <span class="kw">let</span> <span class="ident">count</span> <span class="op">=</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)..], <span class="string">b&#39;`&#39;</span>);
                     <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
                         <span class="ident">start</span>: <span class="ident">ix</span>,
                         <span class="ident">end</span>: <span class="ident">ix</span> <span class="op">+</span> <span class="ident">count</span>,
-                        <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="ident">count</span>),
+                        <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="ident">count</span>, <span class="bool-val">false</span>),
                     });
                     <span class="ident">begin_text</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">count</span>;
                     <span class="ident">LoopInstruction</span>::<span class="ident">ContinueAndSkip</span>(<span class="ident">count</span> <span class="op">-</span> <span class="number">1</span>)
@@ -3278,7 +3432,7 @@
                     }
                 }
                 <span class="string">b&#39;|&#39;</span> <span class="op">=&gt;</span> {
-                    <span class="kw">if</span> <span class="ident">inside_table</span> {
+                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TableParseMode</span>::<span class="ident">Active</span> <span class="op">=</span> <span class="ident">mode</span> {
                         <span class="ident">LoopInstruction</span>::<span class="ident">BreakAtWith</span>(<span class="ident">ix</span>, <span class="prelude-val">None</span>)
                     } <span class="kw">else</span> {
                         <span class="ident">last_pipe_ix</span> <span class="op">=</span> <span class="ident">ix</span>;
@@ -3300,24 +3454,11 @@
     <span class="doccomment">/// Check whether we should allow a paragraph interrupt by lists. Only non-empty</span>
     <span class="doccomment">/// lists are allowed.</span>
     <span class="kw">fn</span> <span class="ident">interrupt_paragraph_by_list</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">suffix</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="ident">bool</span> {
-        <span class="kw">let</span> (<span class="ident">ix</span>, <span class="ident">delim</span>, <span class="ident">index</span>, <span class="kw">_</span>) <span class="op">=</span> <span class="ident">scan_listitem</span>(<span class="ident">suffix</span>);
-
-        <span class="kw">if</span> <span class="ident">ix</span> <span class="op">==</span> <span class="number">0</span> {
-            <span class="kw">return</span> <span class="bool-val">false</span>;
-        }
-
-        <span class="comment">// we don&#39;t allow interruption by either empty lists or</span>
-        <span class="comment">// numbered lists starting at an index other than 1</span>
-        <span class="kw">if</span> <span class="op">!</span><span class="ident">scan_empty_list</span>(<span class="kw-2">&amp;</span><span class="ident">suffix</span>[<span class="ident">ix</span>..]) <span class="op">&amp;&amp;</span> (<span class="ident">delim</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> <span class="op">||</span> <span class="ident">delim</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">index</span> <span class="op">==</span> <span class="number">1</span>) {
-            <span class="kw">return</span> <span class="bool-val">true</span>;
-        }
-
-        <span class="comment">// check if we are currently in a list</span>
-        <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">peek_grandparent</span>().<span class="ident">map_or</span>(<span class="bool-val">false</span>, <span class="op">|</span><span class="ident">gp_ix</span><span class="op">|</span> {
-            <span class="kw">match</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">gp_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                <span class="ident">ItemBody</span>::<span class="ident">ListItem</span>(..) <span class="op">=&gt;</span> <span class="bool-val">true</span>,
-                <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>,
-            }
+        <span class="ident">scan_listitem</span>(<span class="ident">suffix</span>).<span class="ident">map_or</span>(<span class="bool-val">false</span>, <span class="op">|</span>(<span class="ident">ix</span>, <span class="ident">delim</span>, <span class="ident">index</span>, <span class="kw">_</span>)<span class="op">|</span> {
+            <span class="self">self</span>.<span class="ident">list_nesting</span> <span class="op">&gt;</span> <span class="number">0</span> <span class="op">||</span>
+            <span class="comment">// we don&#39;t allow interruption by either empty lists or</span>
+            <span class="comment">// numbered lists starting at an index other than 1</span>
+            <span class="op">!</span><span class="ident">scan_empty_list</span>(<span class="kw-2">&amp;</span><span class="ident">suffix</span>[<span class="ident">ix</span>..]) <span class="op">&amp;&amp;</span> (<span class="ident">delim</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> <span class="op">||</span> <span class="ident">delim</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">index</span> <span class="op">==</span> <span class="number">1</span>)
         })
     }
 
@@ -3475,10 +3616,7 @@
         <span class="comment">// TODO: info strings are typically very short. wouldnt it be faster</span>
         <span class="comment">// to just do a forward scan here?</span>
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">info_start</span> <span class="op">+</span> <span class="ident">scan_nextline</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">info_start</span>..]);
-        <span class="kw">let</span> <span class="ident">info_end</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">-</span> <span class="ident">bytes</span>[<span class="ident">info_start</span>..<span class="ident">ix</span>].<span class="ident">iter</span>()
-            .<span class="ident">rev</span>()
-            .<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">is_ascii_whitespace</span>(<span class="ident">b</span>))
-            .<span class="ident">count</span>();
+        <span class="kw">let</span> <span class="ident">info_end</span> <span class="op">=</span> <span class="ident">ix</span> <span class="op">-</span> <span class="ident">scan_rev_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">info_start</span>..<span class="ident">ix</span>], <span class="ident">is_ascii_whitespace</span>);
         <span class="kw">let</span> <span class="ident">info_string</span> <span class="op">=</span> <span class="ident">unescape</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">text</span>[<span class="ident">info_start</span>..<span class="ident">info_end</span>]);
         <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append</span>(<span class="ident">Item</span> {
             <span class="ident">start</span>: <span class="ident">start_ix</span>,
@@ -3533,7 +3671,6 @@
             <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">append_text</span>(<span class="ident">start</span>, <span class="ident">end</span>);
         }
     }
-
 
     <span class="doccomment">/// Appends a line of HTML to the tree.</span>
     <span class="kw">fn</span> <span class="ident">append_html_line</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">remaining_space</span>: <span class="ident">usize</span>, <span class="ident">start</span>: <span class="ident">usize</span>, <span class="ident">end</span>: <span class="ident">usize</span>) {
@@ -3609,6 +3746,7 @@
         <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">node_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">peek_up</span>() {
             <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">List</span>(<span class="kw">_</span>, <span class="kw">_</span>, <span class="kw">_</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">node_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
                 <span class="self">self</span>.<span class="ident">pop</span>(<span class="ident">ix</span>);
+                <span class="self">self</span>.<span class="ident">list_nesting</span> <span class="op">-=</span> <span class="number">1</span>; 
             }
         }
         <span class="kw">if</span> <span class="self">self</span>.<span class="ident">last_line_blank</span> {
@@ -3646,6 +3784,7 @@
             <span class="ident">end</span>: <span class="number">0</span>,  <span class="comment">// will get set later</span>
             <span class="ident">body</span>: <span class="ident">ItemBody</span>::<span class="ident">List</span>(<span class="bool-val">true</span>, <span class="ident">ch</span>, <span class="ident">index</span>),
         });
+        <span class="self">self</span>.<span class="ident">list_nesting</span> <span class="op">+=</span> <span class="number">1</span>;
         <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
         <span class="self">self</span>.<span class="ident">last_line_blank</span> <span class="op">=</span> <span class="bool-val">false</span>;
     }
@@ -3675,9 +3814,8 @@
         <span class="comment">// next char is space or scan_eol</span>
         <span class="comment">// (guaranteed by scan_atx_heading)</span>
         <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
-        <span class="kw">let</span> <span class="ident">b</span> <span class="op">=</span> <span class="ident">bytes</span>[<span class="ident">ix</span>];
-        <span class="kw">if</span> <span class="ident">b</span> <span class="op">==</span> <span class="string">b&#39;\n&#39;</span> <span class="op">||</span> <span class="ident">b</span> <span class="op">==</span> <span class="string">b&#39;\r&#39;</span> {
-            <span class="kw">return</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]).<span class="ident">unwrap_or</span>(<span class="number">0</span>);
+        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">eol_bytes</span>) <span class="op">=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]) {
+            <span class="kw">return</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">eol_bytes</span>;
         }
         <span class="comment">// skip leading spaces</span>
         <span class="kw">let</span> <span class="ident">skip_spaces</span> <span class="op">=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]);
@@ -3686,7 +3824,7 @@
         <span class="comment">// now handle the header text</span>
         <span class="kw">let</span> <span class="ident">header_start</span> <span class="op">=</span> <span class="ident">ix</span>;
         <span class="kw">let</span> <span class="ident">header_node_idx</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>(); <span class="comment">// so that we can set the endpoint later</span>
-        <span class="ident">ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="bool-val">false</span>).<span class="number">0</span>;
+        <span class="ident">ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">parse_line</span>(<span class="ident">ix</span>, <span class="ident">TableParseMode</span>::<span class="ident">Disabled</span>).<span class="number">0</span>;
         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">header_node_idx</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="ident">ix</span>;
 
         <span class="comment">// remove trailing matter from header text</span>
@@ -3701,10 +3839,7 @@
             <span class="kw">if</span> <span class="ident">closer</span> <span class="op">==</span> <span class="number">0</span> {
                 <span class="ident">limit</span> <span class="op">=</span> <span class="ident">closer</span>;
             } <span class="kw">else</span> {
-                <span class="kw">let</span> <span class="ident">spaces</span> <span class="op">=</span> <span class="ident">header_text</span>[..<span class="ident">closer</span>].<span class="ident">iter</span>()
-                    .<span class="ident">rev</span>()
-                    .<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">b</span> <span class="op">==</span> <span class="string">b&#39; &#39;</span>)
-                    .<span class="ident">count</span>();
+                <span class="kw">let</span> <span class="ident">spaces</span> <span class="op">=</span> <span class="ident">scan_rev_while</span>(<span class="kw-2">&amp;</span><span class="ident">header_text</span>[..<span class="ident">closer</span>], <span class="op">|</span><span class="ident">b</span><span class="op">|</span> <span class="ident">b</span> <span class="op">==</span> <span class="string">b&#39; &#39;</span>);
                 <span class="kw">if</span> <span class="ident">spaces</span> <span class="op">&gt;</span> <span class="number">0</span> {
                     <span class="ident">limit</span> <span class="op">=</span> <span class="ident">closer</span> <span class="op">-</span> <span class="ident">spaces</span>;
                 }
@@ -3753,78 +3888,64 @@
         <span class="prelude-val">Some</span>((<span class="ident">bytecount</span> <span class="op">+</span> <span class="ident">i</span>, <span class="ident">UniCase</span>::<span class="ident">new</span>(<span class="ident">label</span>), <span class="ident">link_def</span>))
     }
 
-    <span class="doccomment">/// Returns # of bytes and definition.</span>
-    <span class="doccomment">/// Assumes the label of the reference including colon has already been scanned.</span>
-    <span class="kw">fn</span> <span class="ident">scan_refdef</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">start</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">LinkDef</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>)<span class="op">&gt;</span> {
-        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">start</span>;
-        <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
-
-        <span class="comment">// whitespace between label and url (including up to one newline)</span>
+    <span class="doccomment">/// Returns number of bytes and number of newlines </span>
+    <span class="kw">fn</span> <span class="ident">scan_refdef_space</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">i</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">usize</span>)<span class="op">&gt;</span> {
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">newlines</span> <span class="op">=</span> <span class="number">0</span>;
-        <span class="kw">while</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() {
-            <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="ident">bytes</span>[<span class="ident">i</span>];
-            <span class="comment">// TODO: we could probably replace this loop by a (number of) scan_blankline?</span>
-            <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\n&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\r&#39;</span> {
-                <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
+        <span class="kw">loop</span> {
+            <span class="kw">let</span> <span class="ident">whitespaces</span> <span class="op">=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]);
+            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">whitespaces</span>;
+            <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">eol_bytes</span>) <span class="op">=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]) {
+                <span class="ident">i</span> <span class="op">+=</span> <span class="ident">eol_bytes</span>;
                 <span class="ident">newlines</span> <span class="op">+=</span> <span class="number">1</span>;
                 <span class="kw">if</span> <span class="ident">newlines</span> <span class="op">&gt;</span> <span class="number">1</span> {
                     <span class="kw">return</span> <span class="prelude-val">None</span>;
-                } <span class="kw">else</span> {
-                    <span class="comment">// FIXME: we aren&#39;t using the results of this scan (LOL)</span>
-                    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]);
-                    <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>);
                 }
-            } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">is_ascii_whitespace_no_nl</span>(<span class="ident">c</span>) {
-                <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
             } <span class="kw">else</span> {
                 <span class="kw">break</span>;
             }
+            <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]);
+            <span class="kw">if</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">spine_len</span>() <span class="op">!=</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>) {
+                <span class="kw">return</span> <span class="prelude-val">None</span>;
+            }
+            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">line_start</span>.<span class="ident">bytes_scanned</span>();
         }
+        <span class="prelude-val">Some</span>((<span class="ident">i</span>, <span class="ident">newlines</span>))
+    }
+
+    <span class="doccomment">/// Returns # of bytes and definition.</span>
+    <span class="doccomment">/// Assumes the label of the reference including colon has already been scanned.</span>
+    <span class="kw">fn</span> <span class="ident">scan_refdef</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">start</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">LinkDef</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>)<span class="op">&gt;</span> {
+        <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
+
+        <span class="comment">// whitespace between label and url (including up to one newline)</span>
+        <span class="kw">let</span> (<span class="kw-2">mut</span> <span class="ident">i</span>, <span class="ident">_newlines</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_refdef_space</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>, <span class="ident">start</span>)<span class="question-mark">?</span>;
 
         <span class="comment">// scan link dest</span>
         <span class="kw">let</span> (<span class="ident">dest_length</span>, <span class="ident">dest</span>) <span class="op">=</span> <span class="ident">scan_link_dest</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">text</span>, <span class="ident">i</span>, <span class="number">1</span>)<span class="question-mark">?</span>;
+        <span class="kw">if</span> <span class="ident">dest_length</span> <span class="op">==</span> <span class="number">0</span> {
+            <span class="kw">return</span> <span class="prelude-val">None</span>;
+        }
         <span class="kw">let</span> <span class="ident">dest</span> <span class="op">=</span> <span class="ident">unescape</span>(<span class="ident">dest</span>);
         <span class="ident">i</span> <span class="op">+=</span> <span class="ident">dest_length</span>;
 
-        <span class="comment">// scan whitespace between dest and label</span>
-        <span class="comment">// FIXME: dedup with similar block above</span>
-        <span class="ident">newlines</span> <span class="op">=</span> <span class="number">0</span>;
-        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">whitespace_bytes</span> <span class="op">=</span> <span class="number">0</span>;
-        <span class="kw">while</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() {
-            <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="ident">bytes</span>[<span class="ident">i</span>];
-            <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\n&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\r&#39;</span> {
-                <span class="kw">let</span> <span class="ident">eol_bytes</span> <span class="op">=</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
-                <span class="ident">i</span> <span class="op">+=</span> <span class="ident">eol_bytes</span>;
-                <span class="ident">whitespace_bytes</span> <span class="op">+=</span> <span class="ident">eol_bytes</span>;
-                <span class="ident">newlines</span> <span class="op">+=</span> <span class="number">1</span>;
-                <span class="comment">// FIXME: we aren&#39;t using the results of this scan (LOL)</span>
-                <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">line_start</span> <span class="op">=</span> <span class="ident">LineStart</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]);
-                <span class="kw">let</span> <span class="ident">_n_containers</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_containers</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">line_start</span>);
-            } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">is_ascii_whitespace_no_nl</span>(<span class="ident">c</span>) {
-                <span class="ident">whitespace_bytes</span> <span class="op">+=</span> <span class="number">1</span>;
-                <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
-            } <span class="kw">else</span> {
-                <span class="kw">break</span>;
-            }
-        }
-        <span class="kw">if</span> <span class="ident">i</span> <span class="op">==</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">len</span>() {
-            <span class="ident">newlines</span> <span class="op">+=</span> <span class="number">1</span>;
-        }
-        <span class="kw">if</span> <span class="ident">whitespace_bytes</span> <span class="op">==</span> <span class="number">0</span> <span class="op">&amp;&amp;</span> <span class="ident">newlines</span> <span class="op">==</span> <span class="number">0</span> {
-            <span class="kw">return</span> <span class="prelude-val">None</span>;
-        }
-
         <span class="comment">// no title</span>
-        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">backup</span> <span class="op">=</span> 
-            (<span class="ident">i</span> <span class="op">-</span> <span class="ident">start</span>,
-            <span class="ident">LinkDef</span> {
-                <span class="ident">dest</span>,
-                <span class="ident">title</span>: <span class="prelude-val">None</span>,
-            });
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">backup</span> <span class="op">=</span> (<span class="ident">i</span> <span class="op">-</span> <span class="ident">start</span>, <span class="ident">LinkDef</span> { <span class="ident">dest</span>, <span class="ident">title</span>: <span class="prelude-val">None</span> });
 
-        <span class="kw">if</span> <span class="ident">newlines</span> <span class="op">&gt;</span> <span class="number">1</span> {
+        <span class="comment">// scan whitespace between dest and label</span>
+        <span class="kw">let</span> (<span class="kw-2">mut</span> <span class="ident">i</span>, <span class="ident">newlines</span>) <span class="op">=</span> <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">new_i</span>, <span class="kw-2">mut</span> <span class="ident">newlines</span>)) <span class="op">=</span> <span class="self">self</span>.<span class="ident">scan_refdef_space</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>, <span class="ident">i</span>) {
+            <span class="kw">if</span> <span class="ident">i</span> <span class="op">==</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">len</span>() {
+                <span class="ident">newlines</span> <span class="op">+=</span> <span class="number">1</span>;
+            }
+            <span class="kw">if</span> <span class="ident">new_i</span> <span class="op">==</span> <span class="ident">i</span> <span class="op">&amp;&amp;</span> <span class="ident">newlines</span> <span class="op">==</span> <span class="number">0</span> {
+                <span class="kw">return</span> <span class="prelude-val">None</span>;
+            }
+            <span class="kw">if</span> <span class="ident">newlines</span> <span class="op">&gt;</span> <span class="number">1</span> {
+                <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="ident">backup</span>);
+            };
+            (<span class="ident">new_i</span>, <span class="ident">newlines</span>)
+        } <span class="kw">else</span> {
             <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="ident">backup</span>);
-        }    
+        };
 
         <span class="comment">// scan title</span>
         <span class="comment">// if this fails but newline == 1, return also a refdef without title</span>
@@ -3860,10 +3981,10 @@
 
     <span class="comment">// was last pipe followed by whitespace? if so, sub one</span>
     <span class="kw">if</span> <span class="ident">scan_blank_line</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[(<span class="ident">last_pipe_ix</span> <span class="op">+</span> <span class="number">1</span>)..]).<span class="ident">is_some</span>() {
-        <span class="ident">pipes</span> <span class="op">-=</span> <span class="number">1</span>;
+        <span class="ident">pipes</span>
+    } <span class="kw">else</span> {
+        <span class="ident">pipes</span> <span class="op">+</span> <span class="number">1</span>
     }
-
-    <span class="ident">pipes</span> <span class="op">+</span> <span class="number">1</span>
 }
 
 <span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Tree</span><span class="op">&lt;</span><span class="ident">Item</span><span class="op">&gt;</span> {
@@ -3939,26 +4060,25 @@
 <span class="doccomment">/// Note: lists are dealt with in `interrupt_paragraph_by_list`, because determing</span>
 <span class="doccomment">/// whether to break on a list requires additional context.</span>
 <span class="kw">fn</span> <span class="ident">scan_paragraph_interrupt</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="ident">bool</span> {
-    <span class="ident">scan_eol</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
-    <span class="ident">scan_hrule</span>(<span class="ident">bytes</span>).<span class="ident">is_ok</span>() <span class="op">||</span>
-    <span class="ident">scan_atx_heading</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
-    <span class="ident">scan_code_fence</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
-    <span class="ident">get_html_end_tag</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
-    <span class="ident">scan_blockquote_start</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
-    <span class="ident">is_html_tag</span>(<span class="ident">scan_html_block_tag</span>(<span class="ident">bytes</span>).<span class="number">1</span>)
+    <span class="kw">if</span> <span class="ident">scan_eol</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
+        <span class="ident">scan_hrule</span>(<span class="ident">bytes</span>).<span class="ident">is_ok</span>() <span class="op">||</span>
+        <span class="ident">scan_atx_heading</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
+        <span class="ident">scan_code_fence</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>() <span class="op">||</span>
+        <span class="ident">scan_blockquote_start</span>(<span class="ident">bytes</span>).<span class="ident">is_some</span>()
+    {
+        <span class="kw">return</span> <span class="bool-val">true</span>;
+    }
+    <span class="ident">bytes</span>.<span class="ident">starts_with</span>(<span class="string">b&quot;&lt;&quot;</span>) <span class="op">&amp;&amp;</span>
+        (<span class="ident">get_html_end_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="number">1</span>..]).<span class="ident">is_some</span>() <span class="op">||</span> <span class="ident">is_html_tag</span>(<span class="ident">scan_html_block_tag</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="number">1</span>..]).<span class="number">1</span>))
 }
 
 <span class="kw">static</span> <span class="ident">HTML_END_TAGS</span>: <span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span><span class="ident">str</span>; <span class="number">7</span>] <span class="op">=</span> <span class="kw-2">&amp;</span>[<span class="string">&quot;&lt;/pre&gt;&quot;</span>, <span class="string">&quot;&lt;/style&gt;&quot;</span>, <span class="string">&quot;&lt;/script&gt;&quot;</span>, <span class="string">&quot;--&gt;&quot;</span>, <span class="string">&quot;?&gt;&quot;</span>, <span class="string">&quot;]]&gt;&quot;</span>, <span class="string">&quot;&gt;&quot;</span>];
 
-<span class="comment">// Returns an index into HTML_END_TAGS</span>
+<span class="doccomment">/// Returns an index into HTML_END_TAGS.</span>
+<span class="doccomment">/// Assumes `text_bytes` is preceded by `&lt;`.</span>
 <span class="kw">fn</span> <span class="ident">get_html_end_tag</span>(<span class="ident">text_bytes</span> : <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">u32</span><span class="op">&gt;</span> {
     <span class="kw">static</span> <span class="ident">BEGIN_TAGS</span>: <span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>[<span class="ident">u8</span>]; <span class="number">3</span>] <span class="op">=</span> <span class="kw-2">&amp;</span>[<span class="string">b&quot;pre&quot;</span>, <span class="string">b&quot;style&quot;</span>, <span class="string">b&quot;script&quot;</span>];
     <span class="kw">static</span> <span class="ident">ST_BEGIN_TAGS</span>: <span class="kw-2">&amp;</span>[<span class="kw-2">&amp;</span>[<span class="ident">u8</span>]; <span class="number">3</span>] <span class="op">=</span> <span class="kw-2">&amp;</span>[<span class="string">b&quot;!--&quot;</span>, <span class="string">b&quot;?&quot;</span>, <span class="string">b&quot;![CDATA[&quot;</span>];
-
-    <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="ident">text_bytes</span>, <span class="string">b&#39;&lt;&#39;</span>) <span class="op">==</span> <span class="number">0</span> {
-        <span class="kw">return</span> <span class="prelude-val">None</span>;
-    }
-    <span class="kw">let</span> <span class="ident">text_bytes</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="ident">text_bytes</span>[<span class="number">1</span>..];
 
     <span class="kw">for</span> (<span class="ident">beg_tag</span>, <span class="ident">end_tag_ix</span>) <span class="kw">in</span> <span class="ident">BEGIN_TAGS</span>.<span class="ident">iter</span>().<span class="ident">zip</span>(<span class="number">0</span>..<span class="number">3</span>) {
         <span class="kw">let</span> <span class="ident">tag_len</span> <span class="op">=</span> <span class="ident">beg_tag</span>.<span class="ident">len</span>();
@@ -3978,9 +4098,8 @@
         }
 
         <span class="comment">// ...or be followed by whitespace, newline, or &#39;&gt;&#39;.</span>
-        <span class="kw">let</span> <span class="ident">s</span> <span class="op">=</span> <span class="ident">text_bytes</span>[<span class="ident">tag_len</span>] <span class="kw">as</span> <span class="ident">char</span>;
-        <span class="comment">// TODO: I think this should be ASCII whitespace only</span>
-        <span class="kw">if</span> <span class="ident">s</span>.<span class="ident">is_whitespace</span>() <span class="op">||</span> <span class="ident">s</span> <span class="op">==</span> <span class="string">&#39;&gt;&#39;</span> {
+        <span class="kw">let</span> <span class="ident">s</span> <span class="op">=</span> <span class="ident">text_bytes</span>[<span class="ident">tag_len</span>];
+        <span class="kw">if</span> <span class="ident">is_ascii_whitespace</span>(<span class="ident">s</span>) <span class="op">||</span> <span class="ident">s</span> <span class="op">==</span> <span class="string">b&#39;&gt;&#39;</span> {
             <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="ident">end_tag_ix</span>);
         }
     }
@@ -4010,14 +4129,23 @@
 <span class="attribute">#[<span class="ident">derive</span>(<span class="ident">Debug</span>, <span class="ident">Clone</span>, <span class="ident">Default</span>)]</span>
 <span class="kw">struct</span> <span class="ident">InlineStack</span> {
     <span class="ident">stack</span>: <span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">InlineEl</span><span class="op">&gt;</span>,
-    <span class="comment">// lower bounds for</span>
-    <span class="comment">// _, non_both, * (mod 3), ** (mod 3), *** (mod 3)</span>
-    <span class="comment">// for example an underscore empasis will never match</span>
-    <span class="comment">// with any element in the stack with index smaller than lowerbounds[0]</span>
-    <span class="ident">lower_bounds</span>: [<span class="ident">usize</span>; <span class="number">5</span>],
+    <span class="comment">// Lower bounds for matching indices in the stack. For example</span>
+    <span class="comment">// a strikethrough delimiter will never match with any element</span>
+    <span class="comment">// in the stack with index smaller than</span>
+    <span class="comment">// `lower_bounds[InlineStack::TILDES]`.</span>
+    <span class="ident">lower_bounds</span>: [<span class="ident">usize</span>; <span class="number">7</span>],
 }
 
 <span class="kw">impl</span> <span class="ident">InlineStack</span> {
+    <span class="doccomment">/// These are indices into the lower bounds array.</span>
+    <span class="doccomment">/// Not both refers to the property that the delimiter can not both</span>
+    <span class="doccomment">/// be opener as a closer.</span>
+    <span class="kw">const</span> <span class="ident">UNDERSCORE_NOT_BOTH</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">0</span>;
+    <span class="kw">const</span> <span class="ident">ASTERISK_NOT_BOTH</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">1</span>;
+    <span class="kw">const</span> <span class="ident">ASTERISK_BASE</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">2</span>;
+    <span class="kw">const</span> <span class="ident">TILDES</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">5</span>;
+    <span class="kw">const</span> <span class="ident">UNDERSCORE_BOTH</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">6</span>;
+
     <span class="kw">fn</span> <span class="ident">pop_all</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">tree</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">Tree</span><span class="op">&lt;</span><span class="ident">Item</span><span class="op">&gt;</span>) {
         <span class="kw">for</span> <span class="ident">el</span> <span class="kw">in</span> <span class="self">self</span>.<span class="ident">stack</span>.<span class="ident">drain</span>(..) {
             <span class="kw">for</span> <span class="ident">i</span> <span class="kw">in</span> <span class="number">0</span>..<span class="ident">el</span>.<span class="ident">count</span> {
@@ -4027,30 +4155,42 @@
     }
 
     <span class="comment">// both implies *, i think. because _ can never be</span>
-    <span class="comment">// both opener and closer</span>
+    <span class="comment">// both opener and closer.</span>
+    <span class="comment">// FIXME: it appears _ can be both?? does it matter from a correctness pov?</span>
+    <span class="comment">// yes, probably</span>
     <span class="kw">fn</span> <span class="ident">get_lowerbound</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">c</span>: <span class="ident">u8</span>, <span class="ident">count</span>: <span class="ident">usize</span>, <span class="ident">both</span>: <span class="ident">bool</span>) <span class="op">-&gt;</span> <span class="ident">usize</span> {
         <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span> {
-            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">0</span>]
+            <span class="kw">if</span> <span class="ident">both</span> {
+                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">UNDERSCORE_BOTH</span>]
+            } <span class="kw">else</span> {
+                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">UNDERSCORE_NOT_BOTH</span>]
+            }
         } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> {
-            <span class="kw">let</span> <span class="ident">mod3_lower</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">2</span> <span class="op">+</span> <span class="ident">count</span> <span class="op">%</span> <span class="number">3</span>];
+            <span class="kw">let</span> <span class="ident">mod3_lower</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">ASTERISK_BASE</span> <span class="op">+</span> <span class="ident">count</span> <span class="op">%</span> <span class="number">3</span>];
             <span class="kw">if</span> <span class="ident">both</span> {
                 <span class="ident">mod3_lower</span>
             } <span class="kw">else</span> {
-                <span class="ident">min</span>(<span class="ident">mod3_lower</span>, <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">1</span>])
+                <span class="ident">min</span>(<span class="ident">mod3_lower</span>, <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">ASTERISK_NOT_BOTH</span>])
             }
         } <span class="kw">else</span> {
-            <span class="number">0</span>
+            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">TILDES</span>]
         }
     }
 
     <span class="kw">fn</span> <span class="ident">set_lowerbound</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">c</span>: <span class="ident">u8</span>, <span class="ident">count</span>: <span class="ident">usize</span>, <span class="ident">both</span>: <span class="ident">bool</span>, <span class="ident">new_bound</span>: <span class="ident">usize</span>) {
         <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span> {
-            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">0</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
-        } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> {
-            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">2</span> <span class="op">+</span> <span class="ident">count</span> <span class="op">%</span> <span class="number">3</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
-            <span class="kw">if</span> <span class="op">!</span><span class="ident">both</span> {
-                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="number">1</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
+            <span class="kw">if</span> <span class="ident">both</span> {
+                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">UNDERSCORE_BOTH</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
+            } <span class="kw">else</span> {
+                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">UNDERSCORE_NOT_BOTH</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
             }
+        } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> {
+            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">ASTERISK_BASE</span> <span class="op">+</span> <span class="ident">count</span> <span class="op">%</span> <span class="number">3</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
+            <span class="kw">if</span> <span class="op">!</span><span class="ident">both</span> {
+                <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">ASTERISK_NOT_BOTH</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
+            }
+        } <span class="kw">else</span> {
+            <span class="self">self</span>.<span class="ident">lower_bounds</span>[<span class="ident">InlineStack</span>::<span class="ident">TILDES</span>] <span class="op">=</span> <span class="ident">new_bound</span>;
         }
     }
 
@@ -4062,8 +4202,7 @@
             .<span class="ident">iter</span>()
             .<span class="ident">cloned</span>()
             .<span class="ident">enumerate</span>()
-            .<span class="ident">rev</span>()
-            .<span class="ident">find</span>(<span class="op">|</span>(<span class="kw">_</span>, <span class="ident">el</span>)<span class="op">|</span> {
+            .<span class="ident">rfind</span>(<span class="op">|</span>(<span class="kw">_</span>, <span class="ident">el</span>)<span class="op">|</span> {
                 <span class="ident">el</span>.<span class="ident">c</span> <span class="op">==</span> <span class="ident">c</span> <span class="op">&amp;&amp;</span> (<span class="op">!</span><span class="ident">both</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="ident">el</span>.<span class="ident">both</span> <span class="op">||</span> (<span class="ident">count</span> <span class="op">+</span> <span class="ident">el</span>.<span class="ident">count</span>) <span class="op">%</span> <span class="number">3</span> <span class="op">!=</span> <span class="number">0</span> <span class="op">||</span> <span class="ident">count</span> <span class="op">%</span> <span class="number">3</span> <span class="op">==</span> <span class="number">0</span>)
             });
 
@@ -4345,7 +4484,7 @@
         <span class="kw">let</span> <span class="ident">html_scan_guard</span> <span class="op">=</span> <span class="ident">Default</span>::<span class="ident">default</span>();
         <span class="ident">Parser</span> {
             <span class="ident">text</span>, <span class="ident">tree</span>, <span class="ident">allocs</span>, <span class="ident">broken_link_callback</span>,
-            <span class="ident">offset</span>: <span class="number">0</span>, <span class="ident">inline_stack</span>, <span class="ident">link_stack</span>, <span class="ident">html_scan_guard</span>
+            <span class="ident">offset</span>: <span class="number">0</span>, <span class="ident">inline_stack</span>, <span class="ident">link_stack</span>, <span class="ident">html_scan_guard</span>,
         }
     }
 
@@ -4396,6 +4535,7 @@
                         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="ident">ix</span>;
                         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">node</span>;
                         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">child</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">text_node</span>);
+                        <span class="ident">prev</span> <span class="op">=</span> <span class="ident">cur</span>;
                         <span class="ident">cur</span> <span class="op">=</span> <span class="ident">node</span>;
                         <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">node_ix</span>) <span class="op">=</span> <span class="ident">cur</span> {
                             <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">node_ix</span>].<span class="ident">item</span>.<span class="ident">start</span> <span class="op">=</span> <span class="ident">ix</span>;
@@ -4419,6 +4559,7 @@
                             <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">InlineHtml</span>;
                             <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="ident">ix</span>;
                             <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">node</span>;
+                            <span class="ident">prev</span> <span class="op">=</span> <span class="ident">cur</span>;
                             <span class="ident">cur</span> <span class="op">=</span> <span class="ident">node</span>;
                             <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">node_ix</span>) <span class="op">=</span> <span class="ident">cur</span> {
                                 <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">node_ix</span>].<span class="ident">item</span>.<span class="ident">start</span> <span class="op">=</span> <span class="ident">ix</span>;
@@ -4428,10 +4569,14 @@
                     }
                     <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Text</span>;
                 }
-                <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="kw-2">mut</span> <span class="ident">search_count</span>) <span class="op">=&gt;</span> {
-                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">prev_ix</span>) <span class="op">=</span> <span class="ident">prev</span> {
-                        <span class="kw">if</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">prev_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">==</span> <span class="ident">ItemBody</span>::<span class="ident">Backslash</span> {
-                            <span class="ident">search_count</span> <span class="op">-=</span> <span class="number">1</span>;
+                <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="kw-2">mut</span> <span class="ident">search_count</span>, <span class="ident">preceded_by_backslash</span>) <span class="op">=&gt;</span> {
+                    <span class="kw">if</span> <span class="ident">preceded_by_backslash</span> {
+                        <span class="ident">search_count</span> <span class="op">-=</span> <span class="number">1</span>;
+                        <span class="kw">if</span> <span class="ident">search_count</span> <span class="op">==</span> <span class="number">0</span> {
+                            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Text</span>;
+                            <span class="ident">prev</span> <span class="op">=</span> <span class="ident">cur</span>;
+                            <span class="ident">cur</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span>;
+                            <span class="kw">continue</span>;
                         }
                     }
 
@@ -4439,7 +4584,7 @@
                         <span class="comment">// we have previously scanned all codeblock delimiters,</span>
                         <span class="comment">// so we can reuse that work</span>
                         <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">scan_ix</span>) <span class="op">=</span> <span class="ident">code_delims</span>.<span class="ident">find</span>(<span class="ident">cur_ix</span>, <span class="ident">search_count</span>) {
-                            <span class="self">self</span>.<span class="ident">make_code_span</span>(<span class="ident">cur_ix</span>, <span class="ident">scan_ix</span>);
+                            <span class="self">self</span>.<span class="ident">make_code_span</span>(<span class="ident">cur_ix</span>, <span class="ident">scan_ix</span>, <span class="ident">preceded_by_backslash</span>);
                         } <span class="kw">else</span> {
                             <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Text</span>;
                         }
@@ -4448,9 +4593,9 @@
                         <span class="comment">// so walk the AST</span>
                         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">scan</span> <span class="op">=</span> <span class="kw">if</span> <span class="ident">search_count</span> <span class="op">&gt;</span> <span class="number">0</span> { <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span> } <span class="kw">else</span> { <span class="ident">TreePointer</span>::<span class="ident">Nil</span> };
                         <span class="kw">while</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">scan_ix</span>) <span class="op">=</span> <span class="ident">scan</span> {
-                            <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="ident">delim_count</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">scan_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
+                            <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">MaybeCode</span>(<span class="ident">delim_count</span>, <span class="kw">_</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">scan_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
                                 <span class="kw">if</span> <span class="ident">search_count</span> <span class="op">==</span> <span class="ident">delim_count</span> {
-                                    <span class="self">self</span>.<span class="ident">make_code_span</span>(<span class="ident">cur_ix</span>, <span class="ident">scan_ix</span>);
+                                    <span class="self">self</span>.<span class="ident">make_code_span</span>(<span class="ident">cur_ix</span>, <span class="ident">scan_ix</span>, <span class="ident">preceded_by_backslash</span>);
                                     <span class="ident">code_delims</span>.<span class="ident">clear</span>();
                                     <span class="kw">break</span>;
                                 } <span class="kw">else</span> {
@@ -4479,13 +4624,8 @@
                             <span class="kw">continue</span>;
                         }
                         <span class="kw">let</span> <span class="ident">next</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span>;
-                        <span class="kw">let</span> <span class="ident">link_details</span> <span class="op">=</span> <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">next_ix</span>) <span class="op">=</span> <span class="ident">next</span> {
-                            <span class="ident">scan_inline_link</span>(<span class="self">self</span>.<span class="ident">text</span>, <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">next_ix</span>].<span class="ident">item</span>.<span class="ident">start</span>)
-                        } <span class="kw">else</span> {
-                            <span class="prelude-val">None</span>
-                        };
 
-                        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">next_ix</span>, <span class="ident">url</span>, <span class="ident">title</span>)) <span class="op">=</span> <span class="ident">link_details</span> {
+                        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">next_ix</span>, <span class="ident">url</span>, <span class="ident">title</span>)) <span class="op">=</span> <span class="ident">scan_inline_link</span>(<span class="self">self</span>.<span class="ident">text</span>, <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span>) {
                             <span class="kw">let</span> <span class="ident">next_node</span> <span class="op">=</span> <span class="ident">scan_nodes_to_ix</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">tree</span>, <span class="ident">next</span>, <span class="ident">next_ix</span>);
                             <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">prev_ix</span>) <span class="op">=</span> <span class="ident">prev</span> {
                                 <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">prev_ix</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Nil</span>;
@@ -4604,6 +4744,7 @@
             <span class="ident">prev</span> <span class="op">=</span> <span class="ident">cur</span>;
             <span class="ident">cur</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">next</span>;
         }
+        <span class="self">self</span>.<span class="ident">link_stack</span>.<span class="ident">clear</span>();
     }
 
     <span class="kw">fn</span> <span class="ident">handle_emphasis</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>) {
@@ -4694,7 +4835,7 @@
     <span class="doccomment">/// Make a code span.</span>
     <span class="doccomment">///</span>
     <span class="doccomment">/// Both `open` and `close` are matching MaybeCode items.</span>
-    <span class="kw">fn</span> <span class="ident">make_code_span</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">open</span>: <span class="ident">TreeIndex</span>, <span class="ident">close</span>: <span class="ident">TreeIndex</span>) {
+    <span class="kw">fn</span> <span class="ident">make_code_span</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">open</span>: <span class="ident">TreeIndex</span>, <span class="ident">close</span>: <span class="ident">TreeIndex</span>, <span class="ident">preceding_backslash</span>: <span class="ident">bool</span>) {
         <span class="kw">let</span> <span class="ident">first_ix</span> <span class="op">=</span> <span class="ident">open</span> <span class="op">+</span> <span class="number">1</span>;
         <span class="kw">let</span> <span class="ident">last_ix</span> <span class="op">=</span> <span class="ident">close</span> <span class="op">-</span> <span class="number">1</span>;
         <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">text</span>.<span class="ident">as_bytes</span>();
@@ -4761,10 +4902,17 @@
         } <span class="kw">else</span> {
             <span class="self">self</span>.<span class="ident">text</span>[<span class="ident">span_start</span>..<span class="ident">span_end</span>].<span class="ident">into</span>()
         };
-        <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Code</span>(<span class="self">self</span>.<span class="ident">allocs</span>.<span class="ident">allocate_cow</span>(<span class="ident">cow</span>));
-        <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">item</span>.<span class="ident">end</span>;
-        <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">next</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">next</span>;
-        <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">child</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Nil</span>;
+        <span class="kw">if</span> <span class="ident">preceding_backslash</span> {
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Text</span>;
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">start</span> <span class="op">+</span> <span class="number">1</span>;
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">close</span>);
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Code</span>(<span class="self">self</span>.<span class="ident">allocs</span>.<span class="ident">allocate_cow</span>(<span class="ident">cow</span>));
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">item</span>.<span class="ident">start</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">start</span> <span class="op">+</span> <span class="number">1</span>;
+        } <span class="kw">else</span> {
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">body</span> <span class="op">=</span> <span class="ident">ItemBody</span>::<span class="ident">Code</span>(<span class="self">self</span>.<span class="ident">allocs</span>.<span class="ident">allocate_cow</span>(<span class="ident">cow</span>));
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">item</span>.<span class="ident">end</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">item</span>.<span class="ident">end</span>;
+            <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">open</span>].<span class="ident">next</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">close</span>].<span class="ident">next</span>;
+        }
     }
 
     <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">into_offset_iter</span>(<span class="self">self</span>) <span class="op">-&gt;</span> <span class="ident">OffsetIter</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
@@ -4828,100 +4976,127 @@
         <span class="kw">match</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">cur</span>() {
             <span class="ident">TreePointer</span>::<span class="ident">Nil</span> <span class="op">=&gt;</span> {
                 <span class="kw">let</span> <span class="ident">ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">pop</span>()<span class="question-mark">?</span>;
-                <span class="kw">let</span> <span class="ident">tag</span> <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">allocs</span>).<span class="ident">unwrap</span>();
+                <span class="kw">let</span> <span class="ident">tag</span> <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">allocs</span>);
                 <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">ix</span>);
                 <span class="prelude-val">Some</span>((<span class="ident">Event</span>::<span class="ident">End</span>(<span class="ident">tag</span>), <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>.<span class="ident">start</span>..<span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>.<span class="ident">end</span>))
             }
-            <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="kw-2">mut</span> <span class="ident">cur_ix</span>) <span class="op">=&gt;</span> {
-                <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">Backslash</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">next</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">cur_ix</span>) {
-                        <span class="ident">cur_ix</span> <span class="op">=</span> <span class="ident">next</span>;
-                    }
-                }
+            <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">cur_ix</span>) <span class="op">=&gt;</span> {
                 <span class="kw">if</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span>.<span class="ident">is_inline</span>() {
                     <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">handle_inline</span>();
                 }
 
-                <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">tag</span>) <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">allocs</span>) {
-                    <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">push</span>();                
-                    <span class="prelude-val">Some</span>((<span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">tag</span>), <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">start</span>..<span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span>))
+                <span class="kw">let</span> <span class="ident">node</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>];
+                <span class="kw">let</span> <span class="ident">item</span> <span class="op">=</span> <span class="ident">node</span>.<span class="ident">item</span>;
+                <span class="kw">let</span> <span class="ident">event</span> <span class="op">=</span> <span class="ident">item_to_event</span>(<span class="ident">item</span>, <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">text</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">allocs</span>);
+                <span class="kw">if</span> <span class="kw">let</span> <span class="ident">Event</span>::<span class="ident">Start</span>(..) <span class="op">=</span> <span class="ident">event</span> {
+                    <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
                 } <span class="kw">else</span> {
                     <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">cur_ix</span>);
-                    <span class="kw">let</span> <span class="ident">item</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>;
-                    <span class="prelude-val">Some</span>((<span class="ident">item_to_event</span>(<span class="ident">item</span>, <span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">text</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">inner</span>.<span class="ident">allocs</span>), <span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>))
                 }
+                <span class="prelude-val">Some</span>((<span class="ident">event</span>, <span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>))
             }
         }
     }
 }
 
-<span class="kw">fn</span> <span class="ident">item_to_tag</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>(<span class="ident">item</span>: <span class="kw-2">&amp;</span><span class="ident">Item</span>, <span class="ident">allocs</span>: <span class="kw-2">&amp;</span><span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">Tag</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;&gt;</span> {
+<span class="kw">fn</span> <span class="ident">item_to_tag</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>(<span class="ident">item</span>: <span class="kw-2">&amp;</span><span class="ident">Item</span>, <span class="ident">allocs</span>: <span class="kw-2">&amp;</span><span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">Tag</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
     <span class="kw">match</span> <span class="ident">item</span>.<span class="ident">body</span> {
-        <span class="ident">ItemBody</span>::<span class="ident">Paragraph</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Paragraph</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">Emphasis</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Emphasis</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">Strong</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Strong</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">Strikethrough</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Strikethrough</span>),
+        <span class="ident">ItemBody</span>::<span class="ident">Paragraph</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Paragraph</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Emphasis</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Emphasis</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Strong</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Strong</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Strikethrough</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Strikethrough</span>,
         <span class="ident">ItemBody</span>::<span class="ident">Link</span>(<span class="ident">link_ix</span>) <span class="op">=&gt;</span> {
             <span class="kw">let</span> <span class="kw-2">&amp;</span>(<span class="kw-2">ref</span> <span class="ident">link_type</span>, <span class="kw-2">ref</span> <span class="ident">url</span>, <span class="kw-2">ref</span> <span class="ident">title</span>) <span class="op">=</span> <span class="ident">allocs</span>.<span class="ident">index</span>(<span class="ident">link_ix</span>);
-            <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Link</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>()))
+            <span class="ident">Tag</span>::<span class="ident">Link</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>())
         }
         <span class="ident">ItemBody</span>::<span class="ident">Image</span>(<span class="ident">link_ix</span>) <span class="op">=&gt;</span> {
             <span class="kw">let</span> <span class="kw-2">&amp;</span>(<span class="kw-2">ref</span> <span class="ident">link_type</span>, <span class="kw-2">ref</span> <span class="ident">url</span>, <span class="kw-2">ref</span> <span class="ident">title</span>) <span class="op">=</span> <span class="ident">allocs</span>.<span class="ident">index</span>(<span class="ident">link_ix</span>);
-            <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Image</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>()))
+            <span class="ident">Tag</span>::<span class="ident">Image</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>())
         }
-        <span class="ident">ItemBody</span>::<span class="ident">Rule</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Rule</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">Header</span>(<span class="ident">level</span>) <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Header</span>(<span class="ident">level</span>)),
+        <span class="ident">ItemBody</span>::<span class="ident">Rule</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Rule</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Header</span>(<span class="ident">level</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Header</span>(<span class="ident">level</span>),
         <span class="ident">ItemBody</span>::<span class="ident">FencedCodeBlock</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
-            <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>())),
-        <span class="ident">ItemBody</span>::<span class="ident">IndentCodeBlock</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="string">&quot;&quot;</span>.<span class="ident">into</span>())),
-        <span class="ident">ItemBody</span>::<span class="ident">BlockQuote</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">BlockQuote</span>),
+            <span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">IndentCodeBlock</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="string">&quot;&quot;</span>.<span class="ident">into</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">BlockQuote</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">BlockQuote</span>,
         <span class="ident">ItemBody</span>::<span class="ident">List</span>(<span class="kw">_</span>, <span class="ident">c</span>, <span class="ident">listitem_start</span>) <span class="op">=&gt;</span> {
             <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;)&#39;</span> {
-                <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">Some</span>(<span class="ident">listitem_start</span>)))
+                <span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">Some</span>(<span class="ident">listitem_start</span>))
             } <span class="kw">else</span> {
-                <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">None</span>))
+                <span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">None</span>)
             }
         }
-        <span class="ident">ItemBody</span>::<span class="ident">ListItem</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Item</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">HtmlBlock</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">HtmlBlock</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">TableHead</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">TableHead</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">TableCell</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">TableCell</span>),
-        <span class="ident">ItemBody</span>::<span class="ident">TableRow</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">TableRow</span>),
+        <span class="ident">ItemBody</span>::<span class="ident">ListItem</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Item</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">HtmlBlock</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">HtmlBlock</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableHead</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableHead</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableCell</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableCell</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableRow</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableRow</span>,
         <span class="ident">ItemBody</span>::<span class="ident">Table</span>(<span class="ident">alignment_ix</span>) <span class="op">=&gt;</span> {
-            <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">Table</span>(<span class="ident">allocs</span>[<span class="ident">alignment_ix</span>].<span class="ident">clone</span>()))
+            <span class="ident">Tag</span>::<span class="ident">Table</span>(<span class="ident">allocs</span>[<span class="ident">alignment_ix</span>].<span class="ident">clone</span>())
         }
         <span class="ident">ItemBody</span>::<span class="ident">FootnoteDefinition</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
-            <span class="prelude-val">Some</span>(<span class="ident">Tag</span>::<span class="ident">FootnoteDefinition</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>())),
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>,
+            <span class="ident">Tag</span>::<span class="ident">FootnoteDefinition</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="macro">panic</span><span class="macro">!</span>(<span class="string">&quot;unexpected item body {:?}&quot;</span>, <span class="ident">item</span>.<span class="ident">body</span>)
     }
 }
 
-<span class="comment">// leaf items only</span>
-<span class="kw">fn</span> <span class="ident">item_to_event</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>(<span class="ident">item</span>: <span class="kw-2">&amp;</span><span class="ident">Item</span>, <span class="ident">text</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span>, <span class="ident">allocs</span>: <span class="kw-2">&amp;</span><span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">Event</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">match</span> <span class="ident">item</span>.<span class="ident">body</span> {
-        <span class="ident">ItemBody</span>::<span class="ident">Text</span> <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">Text</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>())
+<span class="kw">fn</span> <span class="ident">item_to_event</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>(<span class="ident">item</span>: <span class="ident">Item</span>, <span class="ident">text</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">str</span>, <span class="ident">allocs</span>: <span class="kw-2">&amp;</span><span class="ident">Allocations</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">Event</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
+    <span class="kw">let</span> <span class="ident">tag</span> <span class="op">=</span> <span class="kw">match</span> <span class="ident">item</span>.<span class="ident">body</span> {
+        <span class="ident">ItemBody</span>::<span class="ident">Text</span> <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">Text</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">Code</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">Code</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">SynthesizeText</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">Text</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">Html</span> <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">Html</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">InlineHtml</span> <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">InlineHtml</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">SoftBreak</span> <span class="op">=&gt;</span> <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">SoftBreak</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">HardBreak</span> <span class="op">=&gt;</span> <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">HardBreak</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">FootnoteReference</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
+            <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">FootnoteReference</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">TaskListMarker</span>(<span class="ident">checked</span>) <span class="op">=&gt;</span> <span class="kw">return</span> <span class="ident">Event</span>::<span class="ident">TaskListMarker</span>(<span class="ident">checked</span>),
+
+        <span class="ident">ItemBody</span>::<span class="ident">Paragraph</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Paragraph</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Emphasis</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Emphasis</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Strong</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Strong</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Strikethrough</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Strikethrough</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Link</span>(<span class="ident">link_ix</span>) <span class="op">=&gt;</span> {
+            <span class="kw">let</span> <span class="kw-2">&amp;</span>(<span class="kw-2">ref</span> <span class="ident">link_type</span>, <span class="kw-2">ref</span> <span class="ident">url</span>, <span class="kw-2">ref</span> <span class="ident">title</span>) <span class="op">=</span> <span class="ident">allocs</span>.<span class="ident">index</span>(<span class="ident">link_ix</span>);
+            <span class="ident">Tag</span>::<span class="ident">Link</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>())
         }
-        <span class="ident">ItemBody</span>::<span class="ident">Code</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">Code</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>())
+        <span class="ident">ItemBody</span>::<span class="ident">Image</span>(<span class="ident">link_ix</span>) <span class="op">=&gt;</span> {
+            <span class="kw">let</span> <span class="kw-2">&amp;</span>(<span class="kw-2">ref</span> <span class="ident">link_type</span>, <span class="kw-2">ref</span> <span class="ident">url</span>, <span class="kw-2">ref</span> <span class="ident">title</span>) <span class="op">=</span> <span class="ident">allocs</span>.<span class="ident">index</span>(<span class="ident">link_ix</span>);
+            <span class="ident">Tag</span>::<span class="ident">Image</span>(<span class="kw-2">*</span><span class="ident">link_type</span>, <span class="ident">url</span>.<span class="ident">clone</span>(), <span class="ident">title</span>.<span class="ident">clone</span>())
         }
-        <span class="ident">ItemBody</span>::<span class="ident">SynthesizeText</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">Text</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>())
+        <span class="ident">ItemBody</span>::<span class="ident">Rule</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Rule</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Header</span>(<span class="ident">level</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Header</span>(<span class="ident">level</span>),
+        <span class="ident">ItemBody</span>::<span class="ident">FencedCodeBlock</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
+            <span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">IndentCodeBlock</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">CodeBlock</span>(<span class="string">&quot;&quot;</span>.<span class="ident">into</span>()),
+        <span class="ident">ItemBody</span>::<span class="ident">BlockQuote</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">BlockQuote</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">List</span>(<span class="kw">_</span>, <span class="ident">c</span>, <span class="ident">listitem_start</span>) <span class="op">=&gt;</span> {
+            <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;)&#39;</span> {
+                <span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">Some</span>(<span class="ident">listitem_start</span>))
+            } <span class="kw">else</span> {
+                <span class="ident">Tag</span>::<span class="ident">List</span>(<span class="prelude-val">None</span>)
+            }
         }
-        <span class="ident">ItemBody</span>::<span class="ident">Html</span> <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">Html</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>())
+        <span class="ident">ItemBody</span>::<span class="ident">ListItem</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">Item</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">HtmlBlock</span>(<span class="kw">_</span>) <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">HtmlBlock</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableHead</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableHead</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableCell</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableCell</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">TableRow</span> <span class="op">=&gt;</span> <span class="ident">Tag</span>::<span class="ident">TableRow</span>,
+        <span class="ident">ItemBody</span>::<span class="ident">Table</span>(<span class="ident">alignment_ix</span>) <span class="op">=&gt;</span> {
+            <span class="ident">Tag</span>::<span class="ident">Table</span>(<span class="ident">allocs</span>[<span class="ident">alignment_ix</span>].<span class="ident">clone</span>())
         }
-        <span class="ident">ItemBody</span>::<span class="ident">InlineHtml</span> <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">InlineHtml</span>(<span class="ident">text</span>[<span class="ident">item</span>.<span class="ident">start</span>..<span class="ident">item</span>.<span class="ident">end</span>].<span class="ident">into</span>())
-        }
-        <span class="ident">ItemBody</span>::<span class="ident">SoftBreak</span> <span class="op">=&gt;</span> <span class="ident">Event</span>::<span class="ident">SoftBreak</span>,
-        <span class="ident">ItemBody</span>::<span class="ident">HardBreak</span> <span class="op">=&gt;</span> <span class="ident">Event</span>::<span class="ident">HardBreak</span>,
-        <span class="ident">ItemBody</span>::<span class="ident">FootnoteReference</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span> {
-            <span class="ident">Event</span>::<span class="ident">FootnoteReference</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>())
-        }
-        <span class="ident">ItemBody</span>::<span class="ident">TaskListMarker</span>(<span class="ident">checked</span>) <span class="op">=&gt;</span> <span class="ident">Event</span>::<span class="ident">TaskListMarker</span>(<span class="ident">checked</span>),
+        <span class="ident">ItemBody</span>::<span class="ident">FootnoteDefinition</span>(<span class="ident">cow_ix</span>) <span class="op">=&gt;</span>
+            <span class="ident">Tag</span>::<span class="ident">FootnoteDefinition</span>(<span class="ident">allocs</span>[<span class="ident">cow_ix</span>].<span class="ident">clone</span>()),
         <span class="kw">_</span> <span class="op">=&gt;</span> <span class="macro">panic</span><span class="macro">!</span>(<span class="string">&quot;unexpected item body {:?}&quot;</span>, <span class="ident">item</span>.<span class="ident">body</span>)
-    }
+    };
+
+    <span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">tag</span>)
 }
 
 <span class="comment">// https://english.stackexchange.com/a/285573</span>
@@ -4934,7 +5109,6 @@
         <span class="comment">// Check that list item has children - this is not necessarily the case!</span>
         <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">firstborn_ix</span>) <span class="op">=</span> <span class="ident">list_item_firstborn</span> {
             <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">Paragraph</span> <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">firstborn_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                <span class="comment">// paragraphs should always have children</span>
                 <span class="ident">tree</span>[<span class="ident">listitem_ix</span>].<span class="ident">child</span> <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">firstborn_ix</span>].<span class="ident">child</span>;
             }
 
@@ -4943,16 +5117,18 @@
             <span class="kw">while</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_ix</span>) <span class="op">=</span> <span class="ident">list_item_child</span> {
                 <span class="comment">// surgerize paragraphs</span>
                 <span class="kw">let</span> <span class="ident">repoint_ix</span> <span class="op">=</span> <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">Paragraph</span> <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">child_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                    <span class="comment">// no empty paragraphs!</span>
-                    <span class="kw">let</span> <span class="ident">child_firstborn</span> <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">child_ix</span>].<span class="ident">child</span>.<span class="ident">unwrap</span>();
-                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">repoint_ix</span>) <span class="op">=</span> <span class="ident">node_to_repoint</span> {
-                        <span class="ident">tree</span>[<span class="ident">repoint_ix</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_firstborn</span>);
+                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_firstborn</span>) <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">child_ix</span>].<span class="ident">child</span> {
+                        <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">repoint_ix</span>) <span class="op">=</span> <span class="ident">node_to_repoint</span> {
+                            <span class="ident">tree</span>[<span class="ident">repoint_ix</span>].<span class="ident">next</span> <span class="op">=</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_firstborn</span>);
+                        }
+                        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">child_lastborn</span> <span class="op">=</span> <span class="ident">child_firstborn</span>;
+                        <span class="kw">while</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">lastborn_next_ix</span>) <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">child_lastborn</span>].<span class="ident">next</span> {
+                            <span class="ident">child_lastborn</span> <span class="op">=</span> <span class="ident">lastborn_next_ix</span>;
+                        }
+                        <span class="ident">child_lastborn</span>
+                    } <span class="kw">else</span> {
+                        <span class="ident">child_ix</span>
                     }
-                    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">child_lastborn</span> <span class="op">=</span> <span class="ident">child_firstborn</span>;
-                    <span class="kw">while</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">lastborn_next_ix</span>) <span class="op">=</span> <span class="ident">tree</span>[<span class="ident">child_lastborn</span>].<span class="ident">next</span> {
-                        <span class="ident">child_lastborn</span> <span class="op">=</span> <span class="ident">lastborn_next_ix</span>;
-                    }
-                    <span class="ident">child_lastborn</span>
                 } <span class="kw">else</span> {
                     <span class="ident">child_ix</span>
                 };
@@ -4974,35 +5150,31 @@
         <span class="kw">match</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">cur</span>() {
             <span class="ident">TreePointer</span>::<span class="ident">Nil</span> <span class="op">=&gt;</span> {
                 <span class="kw">let</span> <span class="ident">ix</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">pop</span>()<span class="question-mark">?</span>;
-                <span class="kw">let</span> <span class="ident">tag</span> <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">allocs</span>).<span class="ident">unwrap</span>();
+                <span class="kw">let</span> <span class="ident">tag</span> <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">allocs</span>);
                 <span class="self">self</span>.<span class="ident">offset</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">ix</span>].<span class="ident">item</span>.<span class="ident">end</span>;
                 <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">ix</span>);
                 <span class="prelude-val">Some</span>(<span class="ident">Event</span>::<span class="ident">End</span>(<span class="ident">tag</span>))
             }
-            <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="kw-2">mut</span> <span class="ident">cur_ix</span>) <span class="op">=&gt;</span> {
-                <span class="kw">if</span> <span class="kw">let</span> <span class="ident">ItemBody</span>::<span class="ident">Backslash</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span> {
-                    <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">next</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">cur_ix</span>) {
-                        <span class="ident">cur_ix</span> <span class="op">=</span> <span class="ident">next</span>;
-                    }
-                }
+            <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">cur_ix</span>) <span class="op">=&gt;</span> {
                 <span class="kw">if</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">body</span>.<span class="ident">is_inline</span>() {
                     <span class="self">self</span>.<span class="ident">handle_inline</span>();
                 }
 
-                <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">tag</span>) <span class="op">=</span> <span class="ident">item_to_tag</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">allocs</span>) {
-                    <span class="self">self</span>.<span class="ident">offset</span> <span class="op">=</span> <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_ix</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">child</span> {
+                <span class="kw">let</span> <span class="ident">node</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>];
+                <span class="kw">let</span> <span class="ident">item</span> <span class="op">=</span> <span class="ident">node</span>.<span class="ident">item</span>;
+                <span class="kw">let</span> <span class="ident">event</span> <span class="op">=</span> <span class="ident">item_to_event</span>(<span class="ident">item</span>, <span class="self">self</span>.<span class="ident">text</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">allocs</span>);
+                <span class="kw">if</span> <span class="kw">let</span> <span class="ident">Event</span>::<span class="ident">Start</span>(..) <span class="op">=</span> <span class="ident">event</span> {
+                    <span class="self">self</span>.<span class="ident">offset</span> <span class="op">=</span> <span class="kw">if</span> <span class="kw">let</span> <span class="ident">TreePointer</span>::<span class="ident">Valid</span>(<span class="ident">child_ix</span>) <span class="op">=</span> <span class="ident">node</span>.<span class="ident">child</span> {
                         <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">child_ix</span>].<span class="ident">item</span>.<span class="ident">start</span>
                     } <span class="kw">else</span> {
-                        <span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>.<span class="ident">end</span>
+                        <span class="ident">item</span>.<span class="ident">end</span>
                     };
-                    <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();                
-                    <span class="prelude-val">Some</span>(<span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">tag</span>))
+                    <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">push</span>();
                 } <span class="kw">else</span> {
-                    <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">cur_ix</span>);
-                    <span class="kw">let</span> <span class="ident">item</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">tree</span>[<span class="ident">cur_ix</span>].<span class="ident">item</span>;
                     <span class="self">self</span>.<span class="ident">offset</span> <span class="op">=</span> <span class="ident">item</span>.<span class="ident">end</span>;
-                    <span class="prelude-val">Some</span>(<span class="ident">item_to_event</span>(<span class="ident">item</span>, <span class="self">self</span>.<span class="ident">text</span>, <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">allocs</span>))
+                    <span class="self">self</span>.<span class="ident">tree</span>.<span class="ident">next_sibling</span>(<span class="ident">cur_ix</span>);
                 }
+                <span class="prelude-val">Some</span>(<span class="ident">event</span>)
             }
         }
     }
@@ -5012,6 +5184,18 @@
 <span class="kw">mod</span> <span class="ident">test</span> {
     <span class="kw">use</span> <span class="kw">super</span>::<span class="kw-2">*</span>;
     <span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">tree</span>::<span class="ident">Node</span>;
+
+    <span class="comment">// TODO: move these tests to tests/html.rs?</span>
+
+    <span class="kw">fn</span> <span class="ident">parser_with_extensions</span>(<span class="ident">text</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>) <span class="op">-&gt;</span> <span class="ident">Parser</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span> {
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">opts</span> <span class="op">=</span> <span class="ident">Options</span>::<span class="ident">empty</span>();
+        <span class="ident">opts</span>.<span class="ident">insert</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_TABLES</span>);
+        <span class="ident">opts</span>.<span class="ident">insert</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_FOOTNOTES</span>);
+        <span class="ident">opts</span>.<span class="ident">insert</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_STRIKETHROUGH</span>);
+        <span class="ident">opts</span>.<span class="ident">insert</span>(<span class="ident">Options</span>::<span class="ident">ENABLE_TASKLISTS</span>);
+
+        <span class="ident">Parser</span>::<span class="ident">new_ext</span>(<span class="ident">text</span>, <span class="ident">opts</span>)
+    }
 
     <span class="attribute">#[<span class="ident">test</span>]</span>
     <span class="attribute">#[<span class="ident">cfg</span>(<span class="ident">target_pointer_width</span> <span class="op">=</span> <span class="string">&quot;64&quot;</span>)]</span>
@@ -5036,7 +5220,55 @@
     <span class="attribute">#[<span class="ident">test</span>]</span>
     <span class="kw">fn</span> <span class="ident">lone_hashtag</span>() {
         <span class="comment">// dont crash</span>
-        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="number">3</span>, <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="string">&quot;#&quot;</span>).<span class="ident">count</span>());
+        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="number">2</span>, <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="string">&quot;#&quot;</span>).<span class="ident">count</span>());
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">lots_of_backslashes</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="string">&quot;\\\\\r\r&quot;</span>).<span class="ident">count</span>();
+        <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="string">&quot;\\\r\r\\.\\\\\r\r\\.\\&quot;</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_320</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;:\r\t&gt; |\r:\r\t&gt; |\r&quot;</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_319</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;|\r-]([^|\r-]([^&quot;</span>).<span class="ident">count</span>();
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;|\r\r=][^|\r\r=][^car&quot;</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_303</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;[^\r\ra]&quot;</span>).<span class="ident">count</span>();
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;\r\r]Z[^\x00\r\r]Z[^\x00&quot;</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_313</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;*]0[^\r\r*]0[^&quot;</span>).<span class="ident">count</span>();
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;[^\r&gt; `][^\r&gt; `][^\r&gt; `][&quot;</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_283</span>() {
+        <span class="kw">let</span> <span class="ident">input</span> <span class="op">=</span> <span class="ident">std</span>::<span class="ident">str</span>::<span class="ident">from_utf8</span>(<span class="string">b&quot;\xf0\x9b\xb2\x9f&lt;td:^\xf0\x9b\xb2\x9f&quot;</span>).<span class="ident">unwrap</span>();
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="ident">input</span>).<span class="ident">count</span>();
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">issue_289</span>() {
+        <span class="comment">// dont crash</span>
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;&gt; - \\\n&gt; - &quot;</span>).<span class="ident">count</span>();
+        <span class="ident">parser_with_extensions</span>(<span class="string">&quot;- \n\n&quot;</span>).<span class="ident">count</span>();
     }
 
     <span class="attribute">#[<span class="ident">test</span>]</span>
@@ -5081,6 +5313,16 @@
     <span class="kw">fn</span> <span class="ident">ref_def_cr_lf</span>() {
         <span class="kw">let</span> <span class="ident">test_str</span> <span class="op">=</span> <span class="string">&quot;[a]: /u\r\n\n[a]&quot;</span>;
         <span class="kw">let</span> <span class="ident">expected</span> <span class="op">=</span> <span class="string">&quot;&lt;p&gt;&lt;a href=\&quot;/u\&quot;&gt;a&lt;/a&gt;&lt;/p&gt;\n&quot;</span>;
+
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">buf</span> <span class="op">=</span> <span class="ident">String</span>::<span class="ident">new</span>();
+        <span class="kw">crate</span>::<span class="ident">html</span>::<span class="ident">push_html</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">buf</span>, <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="ident">test_str</span>));
+        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">expected</span>, <span class="ident">buf</span>);
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">no_dest_refdef</span>() {
+        <span class="kw">let</span> <span class="ident">test_str</span> <span class="op">=</span> <span class="string">&quot;[a]:&quot;</span>;
+        <span class="kw">let</span> <span class="ident">expected</span> <span class="op">=</span> <span class="string">&quot;&lt;p&gt;[a]:&lt;/p&gt;\n&quot;</span>;
 
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">buf</span> <span class="op">=</span> <span class="ident">String</span>::<span class="ident">new</span>();
         <span class="kw">crate</span>::<span class="ident">html</span>::<span class="ident">push_html</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">buf</span>, <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="ident">test_str</span>));
