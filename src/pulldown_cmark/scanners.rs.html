@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/pulldown-cmark-0.5.2/src/scanners.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>scanners.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../pulldown_cmark/index.html'><img src='../../rust-logo.png' alt='logo' width='100'></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/pulldown-cmark-0.5.3/src/scanners.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>scanners.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../normalize.css"><link rel="stylesheet" type="text/css" href="../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../dark.css"><link rel="stylesheet" type="text/css" href="../../light.css" id="themeStyle"><script src="../../storage.js"></script><noscript><link rel="stylesheet" href="../../noscript.css"></noscript><link rel="shortcut icon" href="../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../pulldown_cmark/index.html'><div class='logo-container'><img src='../../rust-logo.png' alt='logo'></div></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../settings.html"><img src="../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
 <span id="2">   2</span>
 <span id="3">   3</span>
 <span id="4">   4</span>
@@ -1264,6 +1264,77 @@
 <span id="1264">1264</span>
 <span id="1265">1265</span>
 <span id="1266">1266</span>
+<span id="1267">1267</span>
+<span id="1268">1268</span>
+<span id="1269">1269</span>
+<span id="1270">1270</span>
+<span id="1271">1271</span>
+<span id="1272">1272</span>
+<span id="1273">1273</span>
+<span id="1274">1274</span>
+<span id="1275">1275</span>
+<span id="1276">1276</span>
+<span id="1277">1277</span>
+<span id="1278">1278</span>
+<span id="1279">1279</span>
+<span id="1280">1280</span>
+<span id="1281">1281</span>
+<span id="1282">1282</span>
+<span id="1283">1283</span>
+<span id="1284">1284</span>
+<span id="1285">1285</span>
+<span id="1286">1286</span>
+<span id="1287">1287</span>
+<span id="1288">1288</span>
+<span id="1289">1289</span>
+<span id="1290">1290</span>
+<span id="1291">1291</span>
+<span id="1292">1292</span>
+<span id="1293">1293</span>
+<span id="1294">1294</span>
+<span id="1295">1295</span>
+<span id="1296">1296</span>
+<span id="1297">1297</span>
+<span id="1298">1298</span>
+<span id="1299">1299</span>
+<span id="1300">1300</span>
+<span id="1301">1301</span>
+<span id="1302">1302</span>
+<span id="1303">1303</span>
+<span id="1304">1304</span>
+<span id="1305">1305</span>
+<span id="1306">1306</span>
+<span id="1307">1307</span>
+<span id="1308">1308</span>
+<span id="1309">1309</span>
+<span id="1310">1310</span>
+<span id="1311">1311</span>
+<span id="1312">1312</span>
+<span id="1313">1313</span>
+<span id="1314">1314</span>
+<span id="1315">1315</span>
+<span id="1316">1316</span>
+<span id="1317">1317</span>
+<span id="1318">1318</span>
+<span id="1319">1319</span>
+<span id="1320">1320</span>
+<span id="1321">1321</span>
+<span id="1322">1322</span>
+<span id="1323">1323</span>
+<span id="1324">1324</span>
+<span id="1325">1325</span>
+<span id="1326">1326</span>
+<span id="1327">1327</span>
+<span id="1328">1328</span>
+<span id="1329">1329</span>
+<span id="1330">1330</span>
+<span id="1331">1331</span>
+<span id="1332">1332</span>
+<span id="1333">1333</span>
+<span id="1334">1334</span>
+<span id="1335">1335</span>
+<span id="1336">1336</span>
+<span id="1337">1337</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="comment">// Copyright 2015 Google Inc. All rights reserved.</span>
 <span class="comment">//</span>
@@ -1291,9 +1362,9 @@
 <span class="kw">use</span> <span class="ident">std</span>::<span class="ident">convert</span>::<span class="ident">TryInto</span>;
 
 <span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">entities</span>;
-<span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">parse</span>::{<span class="ident">Alignment</span>, <span class="ident">LinkType</span>, <span class="ident">HtmlScanGuard</span>};
-<span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">strings</span>::<span class="ident">CowStr</span>;
+<span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">parse</span>::{<span class="ident">Alignment</span>, <span class="ident">HtmlScanGuard</span>, <span class="ident">LinkType</span>};
 <span class="kw">pub</span> <span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">puncttable</span>::{<span class="ident">is_ascii_punctuation</span>, <span class="ident">is_punctuation</span>};
+<span class="kw">use</span> <span class="kw">crate</span>::<span class="ident">strings</span>::<span class="ident">CowStr</span>;
 
 <span class="kw">use</span> <span class="ident">memchr</span>::<span class="ident">memchr</span>;
 
@@ -1305,15 +1376,70 @@
 <span class="kw">const</span> <span class="ident">LINK_MAX_NESTED_PARENS</span>: <span class="ident">usize</span> <span class="op">=</span> <span class="number">5</span>;
 
 <span class="comment">// sorted for binary search</span>
-<span class="kw">const</span> <span class="ident">HTML_TAGS</span>: [<span class="kw-2">&amp;</span><span class="ident">str</span>; <span class="number">62</span>] <span class="op">=</span> [<span class="string">&quot;address&quot;</span>, <span class="string">&quot;article&quot;</span>, <span class="string">&quot;aside&quot;</span>, <span class="string">&quot;base&quot;</span>,
-    <span class="string">&quot;basefont&quot;</span>, <span class="string">&quot;blockquote&quot;</span>, <span class="string">&quot;body&quot;</span>, <span class="string">&quot;caption&quot;</span>, <span class="string">&quot;center&quot;</span>, <span class="string">&quot;col&quot;</span>, <span class="string">&quot;colgroup&quot;</span>,
-    <span class="string">&quot;dd&quot;</span>, <span class="string">&quot;details&quot;</span>, <span class="string">&quot;dialog&quot;</span>, <span class="string">&quot;dir&quot;</span>, <span class="string">&quot;div&quot;</span>, <span class="string">&quot;dl&quot;</span>, <span class="string">&quot;dt&quot;</span>, <span class="string">&quot;fieldset&quot;</span>,
-    <span class="string">&quot;figcaption&quot;</span>, <span class="string">&quot;figure&quot;</span>, <span class="string">&quot;footer&quot;</span>, <span class="string">&quot;form&quot;</span>, <span class="string">&quot;frame&quot;</span>, <span class="string">&quot;frameset&quot;</span>, <span class="string">&quot;h1&quot;</span>,
-    <span class="string">&quot;h2&quot;</span>, <span class="string">&quot;h3&quot;</span>, <span class="string">&quot;h4&quot;</span>, <span class="string">&quot;h5&quot;</span>, <span class="string">&quot;h6&quot;</span>, <span class="string">&quot;head&quot;</span>, <span class="string">&quot;header&quot;</span>, <span class="string">&quot;hr&quot;</span>, <span class="string">&quot;html&quot;</span>, <span class="string">&quot;iframe&quot;</span>,
-    <span class="string">&quot;legend&quot;</span>, <span class="string">&quot;li&quot;</span>, <span class="string">&quot;link&quot;</span>, <span class="string">&quot;main&quot;</span>, <span class="string">&quot;menu&quot;</span>, <span class="string">&quot;menuitem&quot;</span>, <span class="string">&quot;nav&quot;</span>, <span class="string">&quot;noframes&quot;</span>,
-    <span class="string">&quot;ol&quot;</span>, <span class="string">&quot;optgroup&quot;</span>, <span class="string">&quot;option&quot;</span>, <span class="string">&quot;p&quot;</span>, <span class="string">&quot;param&quot;</span>, <span class="string">&quot;section&quot;</span>, <span class="string">&quot;source&quot;</span>, <span class="string">&quot;summary&quot;</span>,
-    <span class="string">&quot;table&quot;</span>, <span class="string">&quot;tbody&quot;</span>, <span class="string">&quot;td&quot;</span>, <span class="string">&quot;tfoot&quot;</span>, <span class="string">&quot;th&quot;</span>, <span class="string">&quot;thead&quot;</span>, <span class="string">&quot;title&quot;</span>, <span class="string">&quot;tr&quot;</span>, <span class="string">&quot;track&quot;</span>,
-    <span class="string">&quot;ul&quot;</span>];
+<span class="kw">const</span> <span class="ident">HTML_TAGS</span>: [<span class="kw-2">&amp;</span><span class="ident">str</span>; <span class="number">62</span>] <span class="op">=</span> [
+    <span class="string">&quot;address&quot;</span>,
+    <span class="string">&quot;article&quot;</span>,
+    <span class="string">&quot;aside&quot;</span>,
+    <span class="string">&quot;base&quot;</span>,
+    <span class="string">&quot;basefont&quot;</span>,
+    <span class="string">&quot;blockquote&quot;</span>,
+    <span class="string">&quot;body&quot;</span>,
+    <span class="string">&quot;caption&quot;</span>,
+    <span class="string">&quot;center&quot;</span>,
+    <span class="string">&quot;col&quot;</span>,
+    <span class="string">&quot;colgroup&quot;</span>,
+    <span class="string">&quot;dd&quot;</span>,
+    <span class="string">&quot;details&quot;</span>,
+    <span class="string">&quot;dialog&quot;</span>,
+    <span class="string">&quot;dir&quot;</span>,
+    <span class="string">&quot;div&quot;</span>,
+    <span class="string">&quot;dl&quot;</span>,
+    <span class="string">&quot;dt&quot;</span>,
+    <span class="string">&quot;fieldset&quot;</span>,
+    <span class="string">&quot;figcaption&quot;</span>,
+    <span class="string">&quot;figure&quot;</span>,
+    <span class="string">&quot;footer&quot;</span>,
+    <span class="string">&quot;form&quot;</span>,
+    <span class="string">&quot;frame&quot;</span>,
+    <span class="string">&quot;frameset&quot;</span>,
+    <span class="string">&quot;h1&quot;</span>,
+    <span class="string">&quot;h2&quot;</span>,
+    <span class="string">&quot;h3&quot;</span>,
+    <span class="string">&quot;h4&quot;</span>,
+    <span class="string">&quot;h5&quot;</span>,
+    <span class="string">&quot;h6&quot;</span>,
+    <span class="string">&quot;head&quot;</span>,
+    <span class="string">&quot;header&quot;</span>,
+    <span class="string">&quot;hr&quot;</span>,
+    <span class="string">&quot;html&quot;</span>,
+    <span class="string">&quot;iframe&quot;</span>,
+    <span class="string">&quot;legend&quot;</span>,
+    <span class="string">&quot;li&quot;</span>,
+    <span class="string">&quot;link&quot;</span>,
+    <span class="string">&quot;main&quot;</span>,
+    <span class="string">&quot;menu&quot;</span>,
+    <span class="string">&quot;menuitem&quot;</span>,
+    <span class="string">&quot;nav&quot;</span>,
+    <span class="string">&quot;noframes&quot;</span>,
+    <span class="string">&quot;ol&quot;</span>,
+    <span class="string">&quot;optgroup&quot;</span>,
+    <span class="string">&quot;option&quot;</span>,
+    <span class="string">&quot;p&quot;</span>,
+    <span class="string">&quot;param&quot;</span>,
+    <span class="string">&quot;section&quot;</span>,
+    <span class="string">&quot;source&quot;</span>,
+    <span class="string">&quot;summary&quot;</span>,
+    <span class="string">&quot;table&quot;</span>,
+    <span class="string">&quot;tbody&quot;</span>,
+    <span class="string">&quot;td&quot;</span>,
+    <span class="string">&quot;tfoot&quot;</span>,
+    <span class="string">&quot;th&quot;</span>,
+    <span class="string">&quot;thead&quot;</span>,
+    <span class="string">&quot;title&quot;</span>,
+    <span class="string">&quot;tr&quot;</span>,
+    <span class="string">&quot;track&quot;</span>,
+    <span class="string">&quot;ul&quot;</span>,
+];
 
 <span class="doccomment">/// Analysis of the beginning of a line, including indentation and container</span>
 <span class="doccomment">/// markers.</span>
@@ -1457,9 +1583,15 @@
                         <span class="kw">let</span> <span class="ident">val_usize</span> <span class="op">=</span> <span class="ident">val</span> <span class="kw">as</span> <span class="ident">usize</span>;
                         <span class="comment">// This will cause some failures on 32 bit arch.</span>
                         <span class="comment">// TODO (breaking API change): should be u64, not usize.</span>
-                        <span class="kw">if</span> <span class="ident">val_usize</span> <span class="kw">as</span> <span class="ident">u64</span> <span class="op">!=</span> <span class="ident">val</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }                        
+                        <span class="kw">if</span> <span class="ident">val_usize</span> <span class="kw">as</span> <span class="ident">u64</span> <span class="op">!=</span> <span class="ident">val</span> {
+                            <span class="kw">return</span> <span class="prelude-val">None</span>;
+                        }
                         <span class="kw">if</span> <span class="self">self</span>.<span class="ident">scan_space</span>(<span class="number">1</span>) <span class="op">||</span> <span class="self">self</span>.<span class="ident">is_at_eol</span>() {
-                            <span class="kw">return</span> <span class="self">self</span>.<span class="ident">finish_list_marker</span>(<span class="ident">c</span>, <span class="ident">val_usize</span>, <span class="ident">indent</span> <span class="op">+</span> <span class="self">self</span>.<span class="ident">ix</span> <span class="op">-</span> <span class="ident">start_ix</span>);
+                            <span class="kw">return</span> <span class="self">self</span>.<span class="ident">finish_list_marker</span>(
+                                <span class="ident">c</span>,
+                                <span class="ident">val_usize</span>,
+                                <span class="ident">indent</span> <span class="op">+</span> <span class="self">self</span>.<span class="ident">ix</span> <span class="op">-</span> <span class="ident">start_ix</span>,
+                            );
                         } <span class="kw">else</span> {
                             <span class="kw">break</span>;
                         }
@@ -1473,9 +1605,12 @@
         <span class="prelude-val">None</span>
     }
 
-    <span class="kw">fn</span> <span class="ident">finish_list_marker</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">c</span>: <span class="ident">u8</span>, <span class="ident">start</span>: <span class="ident">usize</span>, <span class="kw-2">mut</span> <span class="ident">indent</span>: <span class="ident">usize</span>)
-        <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">u8</span>, <span class="ident">usize</span>, <span class="ident">usize</span>)<span class="op">&gt;</span>
-    {
+    <span class="kw">fn</span> <span class="ident">finish_list_marker</span>(
+        <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>,
+        <span class="ident">c</span>: <span class="ident">u8</span>,
+        <span class="ident">start</span>: <span class="ident">usize</span>,
+        <span class="kw-2">mut</span> <span class="ident">indent</span>: <span class="ident">usize</span>,
+    ) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">u8</span>, <span class="ident">usize</span>, <span class="ident">usize</span>)<span class="op">&gt;</span> {
         <span class="kw">let</span> <span class="ident">save</span> <span class="op">=</span> <span class="self">self</span>.<span class="ident">clone</span>();
 
         <span class="comment">// skip the rest of the line if it&#39;s blank</span>
@@ -1520,7 +1655,12 @@
             <span class="kw-2">*</span><span class="self">self</span> <span class="op">=</span> <span class="ident">save</span>;
             <span class="kw">return</span> <span class="prelude-val">None</span>;
         }
-        <span class="kw">if</span> <span class="op">!</span><span class="self">self</span>.<span class="ident">bytes</span>.<span class="ident">get</span>(<span class="self">self</span>.<span class="ident">ix</span>).<span class="ident">map</span>(<span class="op">|</span><span class="kw-2">&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">is_ascii_whitespace_no_nl</span>(<span class="ident">b</span>)).<span class="ident">unwrap_or</span>(<span class="bool-val">false</span>) {
+        <span class="kw">if</span> <span class="op">!</span><span class="self">self</span>
+            .<span class="ident">bytes</span>
+            .<span class="ident">get</span>(<span class="self">self</span>.<span class="ident">ix</span>)
+            .<span class="ident">map</span>(<span class="op">|</span><span class="kw-2">&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">is_ascii_whitespace_no_nl</span>(<span class="ident">b</span>))
+            .<span class="ident">unwrap_or</span>(<span class="bool-val">false</span>)
+        {
             <span class="kw-2">*</span><span class="self">self</span> <span class="op">=</span> <span class="ident">save</span>;
             <span class="kw">return</span> <span class="prelude-val">None</span>;
         }
@@ -1546,15 +1686,15 @@
 
 <span class="kw">fn</span> <span class="ident">is_ascii_alpha</span>(<span class="ident">c</span>: <span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
     <span class="kw">match</span> <span class="ident">c</span> {
-        <span class="string">b&#39;a&#39;</span> ... <span class="string">b&#39;z&#39;</span> <span class="op">|</span> <span class="string">b&#39;A&#39;</span> ... <span class="string">b&#39;Z&#39;</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>
+        <span class="string">b&#39;a&#39;</span>..=<span class="string">b&#39;z&#39;</span> <span class="op">|</span> <span class="string">b&#39;A&#39;</span>..=<span class="string">b&#39;Z&#39;</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
+        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>,
     }
 }
 
 <span class="kw">fn</span> <span class="ident">is_ascii_alphanumeric</span>(<span class="ident">c</span>: <span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
     <span class="kw">match</span> <span class="ident">c</span> {
-        <span class="string">b&#39;0&#39;</span> ... <span class="string">b&#39;9&#39;</span> <span class="op">|</span> <span class="string">b&#39;a&#39;</span> ... <span class="string">b&#39;z&#39;</span> <span class="op">|</span> <span class="string">b&#39;A&#39;</span> ... <span class="string">b&#39;Z&#39;</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>
+        <span class="string">b&#39;0&#39;</span>..=<span class="string">b&#39;9&#39;</span> <span class="op">|</span> <span class="string">b&#39;a&#39;</span>..=<span class="string">b&#39;z&#39;</span> <span class="op">|</span> <span class="string">b&#39;A&#39;</span>..=<span class="string">b&#39;Z&#39;</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
+        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>,
     }
 }
 
@@ -1569,22 +1709,30 @@
 <span class="kw">fn</span> <span class="ident">is_valid_unquoted_attr_value_char</span>(<span class="ident">c</span>: <span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
     <span class="kw">match</span> <span class="ident">c</span> {
         <span class="string">b&#39;\&#39;&#39;</span> <span class="op">|</span> <span class="string">b&#39;&quot;&#39;</span> <span class="op">|</span> <span class="string">b&#39; &#39;</span> <span class="op">|</span> <span class="string">b&#39;=&#39;</span> <span class="op">|</span> <span class="string">b&#39;&gt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;&lt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;`&#39;</span> <span class="op">|</span> <span class="string">b&#39;\n&#39;</span> <span class="op">|</span> <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> <span class="bool-val">false</span>,
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>
+        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="bool-val">true</span>,
     }
 }
 
 <span class="comment">// scan a single character</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_ch</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="ident">c</span>: <span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">usize</span> {
-    <span class="kw">if</span> <span class="op">!</span><span class="ident">data</span>.<span class="ident">is_empty</span>() <span class="op">&amp;&amp;</span> <span class="ident">data</span>[<span class="number">0</span>] <span class="op">==</span> <span class="ident">c</span> { <span class="number">1</span> } <span class="kw">else</span> { <span class="number">0</span> }
+    <span class="kw">if</span> <span class="op">!</span><span class="ident">data</span>.<span class="ident">is_empty</span>() <span class="op">&amp;&amp;</span> <span class="ident">data</span>[<span class="number">0</span>] <span class="op">==</span> <span class="ident">c</span> {
+        <span class="number">1</span>
+    } <span class="kw">else</span> {
+        <span class="number">0</span>
+    }
 }
 
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_while</span><span class="op">&lt;</span><span class="ident">F</span><span class="op">&gt;</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">f</span>: <span class="ident">F</span>) <span class="op">-&gt;</span> <span class="ident">usize</span>
-        <span class="kw">where</span> <span class="ident">F</span>: <span class="ident">FnMut</span>(<span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
+<span class="kw">where</span>
+    <span class="ident">F</span>: <span class="ident">FnMut</span>(<span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span>,
+{
     <span class="ident">data</span>.<span class="ident">iter</span>().<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">c</span><span class="op">|</span> <span class="ident">f</span>(<span class="ident">c</span>)).<span class="ident">count</span>()
 }
 
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_rev_while</span><span class="op">&lt;</span><span class="ident">F</span><span class="op">&gt;</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">f</span>: <span class="ident">F</span>) <span class="op">-&gt;</span> <span class="ident">usize</span>
-        <span class="kw">where</span> <span class="ident">F</span>: <span class="ident">FnMut</span>(<span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
+<span class="kw">where</span>
+    <span class="ident">F</span>: <span class="ident">FnMut</span>(<span class="ident">u8</span>) <span class="op">-&gt;</span> <span class="ident">bool</span>,
+{
     <span class="ident">data</span>.<span class="ident">iter</span>().<span class="ident">rev</span>().<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">c</span><span class="op">|</span> <span class="ident">f</span>(<span class="ident">c</span>)).<span class="ident">count</span>()
 }
 
@@ -1603,11 +1751,13 @@
 }
 
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_eol</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">is_empty</span>() { <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="number">0</span>); }
+    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">is_empty</span>() {
+        <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="number">0</span>);
+    }
     <span class="kw">match</span> <span class="ident">bytes</span>[<span class="number">0</span>] {
         <span class="string">b&#39;\n&#39;</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="number">1</span>),
         <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">get</span>(<span class="number">1</span>) <span class="op">==</span> <span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span><span class="string">b&#39;\n&#39;</span>) { <span class="number">2</span> } <span class="kw">else</span> { <span class="number">1</span> }),
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>
+        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>,
     }
 }
 
@@ -1622,11 +1772,19 @@
 
 <span class="comment">// return: end byte for closing code fence, or None</span>
 <span class="comment">// if the line is not a closing code fence</span>
-<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_closing_code_fence</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="ident">fence_char</span>: <span class="ident">u8</span>, <span class="ident">n_fence_char</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">is_empty</span>() { <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="number">0</span>); }
+<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_closing_code_fence</span>(
+    <span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>],
+    <span class="ident">fence_char</span>: <span class="ident">u8</span>,
+    <span class="ident">n_fence_char</span>: <span class="ident">usize</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">is_empty</span>() {
+        <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="number">0</span>);
+    }
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="number">0</span>;
     <span class="kw">let</span> <span class="ident">num_fence_chars_found</span> <span class="op">=</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..], <span class="ident">fence_char</span>);
-    <span class="kw">if</span> <span class="ident">num_fence_chars_found</span> <span class="op">&lt;</span> <span class="ident">n_fence_char</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }
+    <span class="kw">if</span> <span class="ident">num_fence_chars_found</span> <span class="op">&lt;</span> <span class="ident">n_fence_char</span> {
+        <span class="kw">return</span> <span class="prelude-val">None</span>;
+    }
     <span class="ident">i</span> <span class="op">+=</span> <span class="ident">num_fence_chars_found</span>;
     <span class="kw">let</span> <span class="ident">num_trailing_spaces</span> <span class="op">=</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..], <span class="string">b&#39; &#39;</span>);
     <span class="ident">i</span> <span class="op">+=</span> <span class="ident">num_trailing_spaces</span>;
@@ -1652,7 +1810,7 @@
                     <span class="kw">break</span>;
                 }
                 <span class="ident">spaces</span> <span class="op">=</span> <span class="ident">new_spaces</span>;
-            },
+            }
             <span class="kw">_</span> <span class="op">=&gt;</span> <span class="kw">break</span>,
         }
         <span class="ident">offset</span> <span class="op">=</span> <span class="ident">i</span>;
@@ -1663,15 +1821,19 @@
 
 <span class="doccomment">/// Scan hrule opening sequence.</span>
 <span class="doccomment">///</span>
-<span class="doccomment">/// Returns Ok(x) when it finds an hrule, where x is the </span>
+<span class="doccomment">/// Returns Ok(x) when it finds an hrule, where x is the</span>
 <span class="doccomment">/// size of line containing the hrule, including the trailing newline.</span>
-<span class="doccomment">/// </span>
+<span class="doccomment">///</span>
 <span class="doccomment">/// Returns Err(x) when it does not find an hrule and x is</span>
 <span class="doccomment">/// the offset in data before no hrule can appear.</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_hrule</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span><span class="ident">usize</span>, <span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">len</span>() <span class="op">&lt;</span> <span class="number">3</span> { <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="number">0</span>); }
+    <span class="kw">if</span> <span class="ident">bytes</span>.<span class="ident">len</span>() <span class="op">&lt;</span> <span class="number">3</span> {
+        <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="number">0</span>);
+    }
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="ident">bytes</span>[<span class="number">0</span>];
-    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span>) { <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="number">0</span>); }
+    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;*&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span>) {
+        <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="number">0</span>);
+    }
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">n</span> <span class="op">=</span> <span class="number">0</span>;
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="number">0</span>;
 
@@ -1685,11 +1847,15 @@
                 <span class="ident">n</span> <span class="op">+=</span> <span class="number">1</span>;
             }
             <span class="string">b&#39; &#39;</span> <span class="op">|</span> <span class="string">b&#39;\t&#39;</span> <span class="op">=&gt;</span> (),
-            <span class="kw">_</span> <span class="op">=&gt;</span> <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="ident">i</span>)
+            <span class="kw">_</span> <span class="op">=&gt;</span> <span class="kw">return</span> <span class="prelude-val">Err</span>(<span class="ident">i</span>),
         }
         <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
     }
-    <span class="kw">if</span> <span class="ident">n</span> <span class="op">&gt;=</span> <span class="number">3</span> { <span class="prelude-val">Ok</span>(<span class="ident">i</span>) } <span class="kw">else</span> { <span class="prelude-val">Err</span>(<span class="ident">i</span>) }
+    <span class="kw">if</span> <span class="ident">n</span> <span class="op">&gt;=</span> <span class="number">3</span> {
+        <span class="prelude-val">Ok</span>(<span class="ident">i</span>)
+    } <span class="kw">else</span> {
+        <span class="prelude-val">Err</span>(<span class="ident">i</span>)
+    }
 }
 
 <span class="doccomment">/// Scan an ATX heading opening sequence.</span>
@@ -1709,7 +1875,9 @@
 <span class="doccomment">/// Returns number of bytes in line (including trailing newline) and level.</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_setext_heading</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">i32</span>)<span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">data</span>.<span class="ident">get</span>(<span class="number">0</span>)<span class="question-mark">?</span>;
-    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;=&#39;</span>) { <span class="kw">return</span> <span class="prelude-val">None</span>; }
+    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;=&#39;</span>) {
+        <span class="kw">return</span> <span class="prelude-val">None</span>;
+    }
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="number">1</span>..], <span class="ident">c</span>);
     <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_blank_line</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
     <span class="kw">let</span> <span class="ident">level</span> <span class="op">=</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;=&#39;</span> { <span class="number">1</span> } <span class="kw">else</span> { <span class="number">2</span> };
@@ -1737,28 +1905,27 @@
         <span class="kw">match</span> <span class="kw-2">*</span><span class="ident">c</span> {
             <span class="string">b&#39; &#39;</span> <span class="op">=&gt;</span> (),
             <span class="string">b&#39;:&#39;</span> <span class="op">=&gt;</span> {
-                <span class="ident">active_col</span> <span class="op">=</span>
-                    <span class="kw">match</span> (<span class="ident">start_col</span>, <span class="ident">active_col</span>) {
-                        (<span class="bool-val">true</span>, <span class="ident">Alignment</span>::<span class="prelude-val">None</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Left</span>,
-                        (<span class="bool-val">false</span>, <span class="ident">Alignment</span>::<span class="ident">Left</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Center</span>,
-                        (<span class="bool-val">false</span>, <span class="ident">Alignment</span>::<span class="prelude-val">None</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Right</span>,
-                        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">active_col</span>,
-                    };
+                <span class="ident">active_col</span> <span class="op">=</span> <span class="kw">match</span> (<span class="ident">start_col</span>, <span class="ident">active_col</span>) {
+                    (<span class="bool-val">true</span>, <span class="ident">Alignment</span>::<span class="prelude-val">None</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Left</span>,
+                    (<span class="bool-val">false</span>, <span class="ident">Alignment</span>::<span class="ident">Left</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Center</span>,
+                    (<span class="bool-val">false</span>, <span class="ident">Alignment</span>::<span class="prelude-val">None</span>) <span class="op">=&gt;</span> <span class="ident">Alignment</span>::<span class="ident">Right</span>,
+                    <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">active_col</span>,
+                };
                 <span class="ident">start_col</span> <span class="op">=</span> <span class="bool-val">false</span>;
             }
             <span class="string">b&#39;-&#39;</span> <span class="op">=&gt;</span> {
                 <span class="ident">start_col</span> <span class="op">=</span> <span class="bool-val">false</span>;
-            },
+            }
             <span class="string">b&#39;|&#39;</span> <span class="op">=&gt;</span> {
                 <span class="ident">start_col</span> <span class="op">=</span> <span class="bool-val">true</span>;
                 <span class="ident">cols</span>.<span class="ident">push</span>(<span class="ident">active_col</span>);
                 <span class="ident">active_col</span> <span class="op">=</span> <span class="ident">Alignment</span>::<span class="prelude-val">None</span>;
-            },
+            }
             <span class="kw">_</span> <span class="op">=&gt;</span> {
                 <span class="ident">cols</span> <span class="op">=</span> <span class="macro">vec</span><span class="macro">!</span>[];
                 <span class="ident">start_col</span> <span class="op">=</span> <span class="bool-val">true</span>;
                 <span class="kw">break</span>;
-            },
+            }
         }
         <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
     }
@@ -1775,7 +1942,9 @@
 <span class="doccomment">/// Returns number of bytes scanned and the char that is repeated to make the code fence.</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_code_fence</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">u8</span>)<span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">data</span>.<span class="ident">get</span>(<span class="number">0</span>)<span class="question-mark">?</span>;
-    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;`&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;~&#39;</span>) { <span class="kw">return</span> <span class="prelude-val">None</span>; }
+    <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;`&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;~&#39;</span>) {
+        <span class="kw">return</span> <span class="prelude-val">None</span>;
+    }
     <span class="kw">let</span> <span class="ident">i</span> <span class="op">=</span> <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="number">1</span>..], <span class="ident">c</span>);
     <span class="kw">if</span> <span class="ident">i</span> <span class="op">&gt;=</span> <span class="number">3</span> {
         <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;`&#39;</span> {
@@ -1818,20 +1987,22 @@
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">bytes</span>.<span class="ident">get</span>(<span class="number">0</span>)<span class="question-mark">?</span>;
     <span class="kw">let</span> (<span class="ident">w</span>, <span class="ident">start</span>) <span class="op">=</span> <span class="kw">match</span> <span class="ident">c</span> {
         <span class="string">b&#39;-&#39;</span> <span class="op">|</span> <span class="string">b&#39;+&#39;</span> <span class="op">|</span> <span class="string">b&#39;*&#39;</span> <span class="op">=&gt;</span> (<span class="number">1</span>, <span class="number">0</span>),
-        <span class="string">b&#39;0&#39;</span> ... <span class="string">b&#39;9&#39;</span> <span class="op">=&gt;</span> {
+        <span class="string">b&#39;0&#39;</span>..=<span class="string">b&#39;9&#39;</span> <span class="op">=&gt;</span> {
             <span class="kw">let</span> (<span class="ident">length</span>, <span class="ident">start</span>) <span class="op">=</span> <span class="ident">parse_decimal</span>(<span class="ident">bytes</span>);
             <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">length</span>)<span class="question-mark">?</span>;
-            <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;)&#39;</span>) { <span class="kw">return</span> <span class="prelude-val">None</span>; }
+            <span class="kw">if</span> <span class="op">!</span>(<span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;)&#39;</span>) {
+                <span class="kw">return</span> <span class="prelude-val">None</span>;
+            }
             (<span class="ident">length</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">start</span>)
         }
-        <span class="kw">_</span> <span class="op">=&gt;</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }
-    };
-    <span class="comment">// TODO: replace calc_indent with scan_leading_whitespace, for tab correctness</span>
-    <span class="kw">let</span> (<span class="kw-2">mut</span> <span class="ident">postn</span>, <span class="kw-2">mut</span> <span class="ident">postindent</span>) <span class="op">=</span> <span class="ident">calc_indent</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">w</span>.. ], <span class="number">5</span>);
-    <span class="kw">if</span> <span class="ident">postindent</span> <span class="op">==</span> <span class="number">0</span> {
-        <span class="kw">if</span> <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">w</span>..]).<span class="ident">is_none</span>() {
+        <span class="kw">_</span> <span class="op">=&gt;</span> {
             <span class="kw">return</span> <span class="prelude-val">None</span>;
         }
+    };
+    <span class="comment">// TODO: replace calc_indent with scan_leading_whitespace, for tab correctness</span>
+    <span class="kw">let</span> (<span class="kw-2">mut</span> <span class="ident">postn</span>, <span class="kw-2">mut</span> <span class="ident">postindent</span>) <span class="op">=</span> <span class="ident">calc_indent</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">w</span>..], <span class="number">5</span>);
+    <span class="kw">if</span> <span class="ident">postindent</span> <span class="op">==</span> <span class="number">0</span> {
+        <span class="ident">scan_eol</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">w</span>..])<span class="question-mark">?</span>;
         <span class="ident">postindent</span> <span class="op">+=</span> <span class="number">1</span>;
     } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">postindent</span> <span class="op">&gt;</span> <span class="number">4</span> {
         <span class="ident">postn</span> <span class="op">=</span> <span class="number">1</span>;
@@ -1846,44 +2017,49 @@
 
 <span class="comment">// returns (number of bytes, parsed decimal)</span>
 <span class="kw">fn</span> <span class="ident">parse_decimal</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> (<span class="ident">usize</span>, <span class="ident">usize</span>) {
-    <span class="kw">match</span> <span class="ident">bytes</span>.<span class="ident">iter</span>()
+    <span class="kw">match</span> <span class="ident">bytes</span>
+        .<span class="ident">iter</span>()
         .<span class="ident">take_while</span>(<span class="op">|</span><span class="op">&amp;&amp;</span><span class="ident">b</span><span class="op">|</span> <span class="ident">is_digit</span>(<span class="ident">b</span>))
         .<span class="ident">try_fold</span>((<span class="number">0</span>, <span class="number">0usize</span>), <span class="op">|</span>(<span class="ident">count</span>, <span class="ident">acc</span>), <span class="ident">c</span><span class="op">|</span> {
-            <span class="kw">match</span> <span class="ident">acc</span>.<span class="ident">checked_mul</span>(<span class="number">10</span>) {
-                <span class="prelude-val">Some</span>(<span class="ident">ten_acc</span>) <span class="op">=&gt;</span> <span class="prelude-val">Ok</span>((<span class="ident">count</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">ten_acc</span> <span class="op">+</span> <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;0&#39;</span>))),
+            <span class="kw">let</span> <span class="ident">digit</span> <span class="op">=</span> <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;0&#39;</span>);
+            <span class="kw">match</span> <span class="ident">acc</span>
+                .<span class="ident">checked_mul</span>(<span class="number">10</span>)
+                .<span class="ident">and_then</span>(<span class="op">|</span><span class="ident">ten_acc</span><span class="op">|</span> <span class="ident">ten_acc</span>.<span class="ident">checked_add</span>(<span class="ident">digit</span>))
+            {
+                <span class="prelude-val">Some</span>(<span class="ident">number</span>) <span class="op">=&gt;</span> <span class="prelude-val">Ok</span>((<span class="ident">count</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">number</span>)),
                 <span class="comment">// stop early on overflow</span>
                 <span class="prelude-val">None</span> <span class="op">=&gt;</span> <span class="prelude-val">Err</span>((<span class="ident">count</span>, <span class="ident">acc</span>)),
             }
-        })
-    {
-       <span class="prelude-val">Ok</span>(<span class="ident">p</span>) <span class="op">|</span> <span class="prelude-val">Err</span>(<span class="ident">p</span>) <span class="op">=&gt;</span> <span class="ident">p</span>,
+        }) {
+        <span class="prelude-val">Ok</span>(<span class="ident">p</span>) <span class="op">|</span> <span class="prelude-val">Err</span>(<span class="ident">p</span>) <span class="op">=&gt;</span> <span class="ident">p</span>,
     }
 }
 
 <span class="comment">// returns (number of bytes, parsed hex)</span>
 <span class="kw">fn</span> <span class="ident">parse_hex</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> (<span class="ident">usize</span>, <span class="ident">usize</span>) {
-    <span class="kw">match</span> <span class="ident">bytes</span>.<span class="ident">iter</span>()
-        .<span class="ident">try_fold</span>((<span class="number">0</span>, <span class="number">0usize</span>), <span class="op">|</span>(<span class="ident">count</span>, <span class="ident">acc</span>), <span class="ident">c</span><span class="op">|</span> {
-            <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">c</span>;
-            <span class="kw">let</span> <span class="ident">digit</span> <span class="op">=</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">&gt;=</span> <span class="string">b&#39;0&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">&lt;=</span> <span class="string">b&#39;9&#39;</span> {
-                <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;0&#39;</span>)
+    <span class="kw">match</span> <span class="ident">bytes</span>.<span class="ident">iter</span>().<span class="ident">try_fold</span>((<span class="number">0</span>, <span class="number">0usize</span>), <span class="op">|</span>(<span class="ident">count</span>, <span class="ident">acc</span>), <span class="ident">c</span><span class="op">|</span> {
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">c</span>;
+        <span class="kw">let</span> <span class="ident">digit</span> <span class="op">=</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">&gt;=</span> <span class="string">b&#39;0&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">&lt;=</span> <span class="string">b&#39;9&#39;</span> {
+            <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;0&#39;</span>)
+        } <span class="kw">else</span> {
+            <span class="comment">// make lower case</span>
+            <span class="ident">c</span> <span class="op">|=</span> <span class="number">0x20</span>;
+            <span class="kw">if</span> <span class="ident">c</span> <span class="op">&gt;=</span> <span class="string">b&#39;a&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">&lt;=</span> <span class="string">b&#39;f&#39;</span> {
+                <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;a&#39;</span> <span class="op">+</span> <span class="number">10</span>)
             } <span class="kw">else</span> {
-                <span class="comment">// make lower case</span>
-                <span class="ident">c</span> <span class="op">|=</span> <span class="number">0x20</span>;
-                <span class="kw">if</span> <span class="ident">c</span> <span class="op">&gt;=</span> <span class="string">b&#39;a&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">&lt;=</span> <span class="string">b&#39;f&#39;</span> {
-                    <span class="ident">usize</span>::<span class="ident">from</span>(<span class="ident">c</span> <span class="op">-</span> <span class="string">b&#39;a&#39;</span> <span class="op">+</span> <span class="number">10</span>)
-                } <span class="kw">else</span> {
-                    <span class="kw">return</span> <span class="prelude-val">Err</span>((<span class="ident">count</span>, <span class="ident">acc</span>));
-                }
-            };
-            <span class="kw">match</span> <span class="ident">acc</span>.<span class="ident">checked_mul</span>(<span class="number">16</span>) {
-                <span class="prelude-val">Some</span>(<span class="ident">sixteen_acc</span>) <span class="op">=&gt;</span> <span class="prelude-val">Ok</span>((<span class="ident">count</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">sixteen_acc</span> <span class="op">+</span> <span class="ident">digit</span>)),
-                <span class="comment">// stop early on overflow</span>
-                <span class="prelude-val">None</span> <span class="op">=&gt;</span> <span class="prelude-val">Err</span>((<span class="ident">count</span>, <span class="ident">acc</span>)),
+                <span class="kw">return</span> <span class="prelude-val">Err</span>((<span class="ident">count</span>, <span class="ident">acc</span>));
             }
-        })
-    {
-       <span class="prelude-val">Ok</span>(<span class="ident">p</span>) <span class="op">|</span> <span class="prelude-val">Err</span>(<span class="ident">p</span>) <span class="op">=&gt;</span> <span class="ident">p</span>,
+        };
+        <span class="kw">match</span> <span class="ident">acc</span>
+            .<span class="ident">checked_mul</span>(<span class="number">16</span>)
+            .<span class="ident">and_then</span>(<span class="op">|</span><span class="ident">sixteen_acc</span><span class="op">|</span> <span class="ident">sixteen_acc</span>.<span class="ident">checked_add</span>(<span class="ident">digit</span>))
+        {
+            <span class="prelude-val">Some</span>(<span class="ident">number</span>) <span class="op">=&gt;</span> <span class="prelude-val">Ok</span>((<span class="ident">count</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">number</span>)),
+            <span class="comment">// stop early on overflow</span>
+            <span class="prelude-val">None</span> <span class="op">=&gt;</span> <span class="prelude-val">Err</span>((<span class="ident">count</span>, <span class="ident">acc</span>)),
+        }
+    }) {
+        <span class="prelude-val">Ok</span>(<span class="ident">p</span>) <span class="op">|</span> <span class="prelude-val">Err</span>(<span class="ident">p</span>) <span class="op">=&gt;</span> <span class="ident">p</span>,
     }
 }
 
@@ -1947,7 +2123,7 @@
                 <span class="ident">title</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">text</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
                 (<span class="ident">i</span> <span class="op">-</span> <span class="ident">start_ix</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">title</span>.<span class="ident">into</span>())
             };
-            
+
             <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="ident">cow</span>);
         }
         <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="ident">open</span> {
@@ -1964,12 +2140,10 @@
                 <span class="kw">continue</span>;
             }
         }
-        <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\\&#39;</span> {
-            <span class="kw">if</span> <span class="ident">i</span> <span class="op">+</span> <span class="number">1</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() <span class="op">&amp;&amp;</span> <span class="ident">is_ascii_punctuation</span>(<span class="ident">bytes</span>[<span class="ident">i</span> <span class="op">+</span> <span class="number">1</span>]) {
-                <span class="ident">title</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">text</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
-                <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
-                <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span>;
-            }
+        <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\\&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">i</span> <span class="op">+</span> <span class="number">1</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() <span class="op">&amp;&amp;</span> <span class="ident">is_ascii_punctuation</span>(<span class="ident">bytes</span>[<span class="ident">i</span> <span class="op">+</span> <span class="number">1</span>]) {
+            <span class="ident">title</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">text</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
+            <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
+            <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span>;
         }
 
         <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
@@ -2022,7 +2196,11 @@
 <span class="comment">// note: dest returned is raw, still needs to be unescaped</span>
 <span class="comment">// TODO: check that nested parens are really not allowed for refdefs</span>
 <span class="comment">// TODO(performance): this func should probably its own unescaping</span>
-<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_link_dest</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>, <span class="ident">start_ix</span>: <span class="ident">usize</span>, <span class="ident">max_next</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="kw-2">&amp;</span><span class="ident">str</span>)<span class="op">&gt;</span> {
+<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_link_dest</span>(
+    <span class="ident">data</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>,
+    <span class="ident">start_ix</span>: <span class="ident">usize</span>,
+    <span class="ident">max_next</span>: <span class="ident">usize</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="kw-2">&amp;</span><span class="ident">str</span>)<span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">bytes</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="ident">data</span>.<span class="ident">as_bytes</span>()[<span class="ident">start_ix</span>..];
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="ident">bytes</span>, <span class="string">b&#39;&lt;&#39;</span>);
 
@@ -2045,7 +2223,7 @@
         <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">nest</span> <span class="op">=</span> <span class="number">0</span>;
         <span class="kw">while</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() {
             <span class="kw">match</span> <span class="ident">bytes</span>[<span class="ident">i</span>] {
-                <span class="number">0x0</span> ... <span class="number">0x20</span> <span class="op">=&gt;</span> {
+                <span class="number">0x0</span>..=<span class="number">0x20</span> <span class="op">=&gt;</span> {
                     <span class="kw">break</span>;
                 }
                 <span class="string">b&#39;(&#39;</span> <span class="op">=&gt;</span> {
@@ -2071,9 +2249,11 @@
     }
 }
 
-
 <span class="doccomment">/// Returns next byte index, url and title.</span>
-<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_inline_link</span>(<span class="ident">underlying</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>, <span class="ident">start_ix</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">CowStr</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>, <span class="ident">CowStr</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>)<span class="op">&gt;</span> {
+<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_inline_link</span>(
+    <span class="ident">underlying</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>,
+    <span class="ident">start_ix</span>: <span class="ident">usize</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">CowStr</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>, <span class="ident">CowStr</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>)<span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">start_ix</span>;
     <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">underlying</span>.<span class="ident">as_bytes</span>()[<span class="ident">ix</span>..], <span class="string">b&#39;(&#39;</span>) <span class="op">==</span> <span class="number">0</span> {
         <span class="kw">return</span> <span class="prelude-val">None</span>;
@@ -2106,43 +2286,27 @@
 <span class="kw">fn</span> <span class="ident">scan_attribute_name</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">let</span> (<span class="kw-2">&amp;</span><span class="ident">c</span>, <span class="ident">tail</span>) <span class="op">=</span> <span class="ident">data</span>.<span class="ident">split_first</span>()<span class="question-mark">?</span>;
     <span class="kw">if</span> <span class="ident">is_ascii_alpha</span>(<span class="ident">c</span>) <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;:&#39;</span> {
-        <span class="prelude-val">Some</span>(<span class="number">1</span> <span class="op">+</span> <span class="ident">scan_while</span>(<span class="ident">tail</span>, <span class="op">|</span><span class="ident">c</span><span class="op">|</span> <span class="ident">is_ascii_alphanumeric</span>(<span class="ident">c</span>)
-            <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;:&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span>))
+        <span class="prelude-val">Some</span>(
+            <span class="number">1</span> <span class="op">+</span> <span class="ident">scan_while</span>(<span class="ident">tail</span>, <span class="op">|</span><span class="ident">c</span><span class="op">|</span> {
+                <span class="ident">is_ascii_alphanumeric</span>(<span class="ident">c</span>) <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;_&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;.&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;:&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;-&#39;</span>
+            }),
+        )
     } <span class="kw">else</span> {
         <span class="prelude-val">None</span>
-    }    
-}
-
-<span class="doccomment">/// Returns byte scanned</span>
-<span class="kw">fn</span> <span class="ident">scan_inline_attribute_value</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">data</span>.<span class="ident">first</span>()<span class="question-mark">?</span>;
-    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ix</span> <span class="op">=</span> <span class="number">1</span>;
-
-    <span class="kw">if</span> <span class="ident">is_ascii_whitespace</span>(<span class="ident">c</span>) <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;=&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;&lt;&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;&gt;&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;`&#39;</span> {
-        <span class="prelude-val">None</span>
-    } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;\&#39;&#39;</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;&quot;&#39;</span> {
-        <span class="comment">// FIXME: this is very likely a quadratic scaling bug</span>
-        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="op">|</span><span class="ident">b</span><span class="op">|</span> <span class="ident">b</span> <span class="op">!=</span> <span class="ident">c</span>);
-        <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">c</span>) <span class="op">==</span> <span class="number">1</span> {
-            <span class="prelude-val">Some</span>(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)
-        } <span class="kw">else</span> {
-            <span class="prelude-val">None</span>
-        }
-    } <span class="kw">else</span> {
-        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_attr_value_chars</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..]);
-        <span class="prelude-val">Some</span>(<span class="ident">ix</span>)
     }
 }
 
 <span class="doccomment">/// Returns byte scanned (TODO: should it return new offset?)</span>
-<span class="kw">fn</span> <span class="ident">scan_inline_attribute</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+<span class="kw">fn</span> <span class="ident">scan_attribute</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="ident">allow_newline</span>: <span class="ident">bool</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+    <span class="kw">let</span> <span class="ident">whitespace_scanner</span> <span class="op">=</span>
+        <span class="op">|</span><span class="ident">c</span><span class="op">|</span> <span class="ident">is_ascii_whitespace</span>(<span class="ident">c</span>) <span class="op">&amp;&amp;</span> (<span class="ident">allow_newline</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\n&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\r&#39;</span>);
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ix</span> <span class="op">=</span> <span class="ident">scan_attribute_name</span>(<span class="ident">data</span>)<span class="question-mark">?</span>;
-    <span class="kw">let</span> <span class="ident">n_whitespace</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_whitespace</span>);
+    <span class="kw">let</span> <span class="ident">n_whitespace</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">whitespace_scanner</span>);
     <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">n_whitespace</span>;
     <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="string">b&#39;=&#39;</span>) <span class="op">==</span> <span class="number">1</span> {
         <span class="ident">ix</span> <span class="op">+=</span> <span class="number">1</span>;
-        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_whitespace</span>);
-        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_inline_attribute_value</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..])<span class="question-mark">?</span>;
+        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">whitespace_scanner</span>);
+        <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_attribute_value</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">ix</span>..], <span class="ident">allow_newline</span>)<span class="question-mark">?</span>;
     } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">n_whitespace</span> <span class="op">&gt;</span> <span class="number">0</span> {
         <span class="comment">// Leave whitespace for next attribute.</span>
         <span class="ident">ix</span> <span class="op">-=</span> <span class="number">1</span>;
@@ -2150,20 +2314,24 @@
     <span class="prelude-val">Some</span>(<span class="ident">ix</span>)
 }
 
-<span class="kw">fn</span> <span class="ident">scan_attribute_value</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+<span class="kw">fn</span> <span class="ident">scan_attribute_value</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="ident">allow_newline</span>: <span class="ident">bool</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="number">0</span>;
     <span class="kw">match</span> <span class="kw-2">*</span><span class="ident">data</span>.<span class="ident">get</span>(<span class="number">0</span>)<span class="question-mark">?</span> {
-        <span class="comment">// FIXME: quadratic scaling bug?</span>
         <span class="ident">b</span> @ <span class="string">b&#39;&quot;&#39;</span> <span class="op">|</span> <span class="ident">b</span> @ <span class="string">b&#39;\&#39;&#39;</span> <span class="op">=&gt;</span> {
             <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
-            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="op">|</span><span class="ident">c</span><span class="op">|</span> <span class="ident">c</span> <span class="op">!=</span> <span class="ident">b</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\n&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\r&#39;</span>);
+            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="op">|</span><span class="ident">c</span><span class="op">|</span> {
+                <span class="ident">c</span> <span class="op">!=</span> <span class="ident">b</span> <span class="op">&amp;&amp;</span> (<span class="ident">allow_newline</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\n&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\r&#39;</span>)
+            });
             <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="ident">b</span>) <span class="op">==</span> <span class="number">0</span> {
                 <span class="kw">return</span> <span class="prelude-val">None</span>;
             }
             <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
-        },
-        <span class="string">b&#39; &#39;</span> <span class="op">|</span> <span class="string">b&#39;=&#39;</span> <span class="op">|</span> <span class="string">b&#39;&gt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;&lt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;`&#39;</span> <span class="op">|</span> <span class="string">b&#39;\n&#39;</span> <span class="op">|</span> <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; },
-        <span class="kw">_</span> <span class="op">=&gt;</span> { <span class="comment">// unquoted attribute value</span>
+        }
+        <span class="string">b&#39; &#39;</span> <span class="op">|</span> <span class="string">b&#39;=&#39;</span> <span class="op">|</span> <span class="string">b&#39;&gt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;&lt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;`&#39;</span> <span class="op">|</span> <span class="string">b&#39;\n&#39;</span> <span class="op">|</span> <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> {
+            <span class="kw">return</span> <span class="prelude-val">None</span>;
+        }
+        <span class="kw">_</span> <span class="op">=&gt;</span> {
+            <span class="comment">// unquoted attribute value</span>
             <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_attr_value_chars</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..]);
         }
     }
@@ -2183,23 +2351,21 @@
                 <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span> <span class="op">+</span> <span class="number">1</span>;
                 <span class="ident">i</span> <span class="op">+=</span> <span class="number">2</span>;
             }
-            <span class="string">b&#39;&amp;&#39;</span> <span class="op">=&gt;</span> {
-                <span class="kw">match</span> <span class="ident">scan_entity</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]) {
-                    (<span class="ident">n</span>, <span class="prelude-val">Some</span>(<span class="ident">value</span>)) <span class="op">=&gt;</span> {
-                        <span class="ident">result</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">input</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
-                        <span class="ident">result</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">value</span>);
-                        <span class="ident">i</span> <span class="op">+=</span> <span class="ident">n</span>;
-                        <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span>;
-                    }
-                    <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>
+            <span class="string">b&#39;&amp;&#39;</span> <span class="op">=&gt;</span> <span class="kw">match</span> <span class="ident">scan_entity</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">i</span>..]) {
+                (<span class="ident">n</span>, <span class="prelude-val">Some</span>(<span class="ident">value</span>)) <span class="op">=&gt;</span> {
+                    <span class="ident">result</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">input</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
+                    <span class="ident">result</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">value</span>);
+                    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">n</span>;
+                    <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span>;
                 }
-            }
+                <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>,
+            },
             <span class="string">b&#39;\r&#39;</span> <span class="op">=&gt;</span> {
                 <span class="ident">result</span>.<span class="ident">push_str</span>(<span class="kw-2">&amp;</span><span class="ident">input</span>[<span class="ident">mark</span>..<span class="ident">i</span>]);
                 <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
                 <span class="ident">mark</span> <span class="op">=</span> <span class="ident">i</span>;
             }
-            <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>
+            <span class="kw">_</span> <span class="op">=&gt;</span> <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>,
         }
     }
     <span class="kw">if</span> <span class="ident">mark</span> <span class="op">==</span> <span class="number">0</span> {
@@ -2215,32 +2381,41 @@
     <span class="kw">let</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="ident">data</span>, <span class="string">b&#39;/&#39;</span>);
     <span class="kw">let</span> <span class="ident">n</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="ident">is_ascii_alphanumeric</span>);
     <span class="comment">// TODO: scan attributes and &gt;</span>
-    (<span class="ident">i</span> <span class="op">+</span> <span class="ident">n</span>, <span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span> .. <span class="ident">i</span> <span class="op">+</span> <span class="ident">n</span>])
+    (<span class="ident">i</span> <span class="op">+</span> <span class="ident">n</span>, <span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..<span class="ident">i</span> <span class="op">+</span> <span class="ident">n</span>])
 }
 
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">is_html_tag</span>(<span class="ident">tag</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="ident">bool</span> {
-    <span class="ident">HTML_TAGS</span>.<span class="ident">binary_search_by</span>(<span class="op">|</span><span class="ident">probe</span><span class="op">|</span> {
-        <span class="kw">let</span> <span class="ident">probe_bytes_iter</span> <span class="op">=</span> <span class="ident">probe</span>.<span class="ident">as_bytes</span>().<span class="ident">iter</span>();
-        <span class="kw">let</span> <span class="ident">tag_bytes_iter</span> <span class="op">=</span> <span class="ident">tag</span>.<span class="ident">iter</span>();
+    <span class="ident">HTML_TAGS</span>
+        .<span class="ident">binary_search_by</span>(<span class="op">|</span><span class="ident">probe</span><span class="op">|</span> {
+            <span class="kw">let</span> <span class="ident">probe_bytes_iter</span> <span class="op">=</span> <span class="ident">probe</span>.<span class="ident">as_bytes</span>().<span class="ident">iter</span>();
+            <span class="kw">let</span> <span class="ident">tag_bytes_iter</span> <span class="op">=</span> <span class="ident">tag</span>.<span class="ident">iter</span>();
 
-        <span class="ident">probe_bytes_iter</span>.<span class="ident">zip</span>(<span class="ident">tag_bytes_iter</span>)
-            .<span class="ident">find_map</span>(<span class="op">|</span>(<span class="kw-2">&amp;</span><span class="ident">a</span>, <span class="kw-2">&amp;</span><span class="ident">b</span>)<span class="op">|</span> {
-                <span class="comment">// We can compare case insensitively because the probes are</span>
-                <span class="comment">// all lower case alpha strings.</span>
-                <span class="kw">match</span> <span class="ident">a</span>.<span class="ident">cmp</span>(<span class="kw-2">&amp;</span>(<span class="ident">b</span> <span class="op">|</span> <span class="number">0x20</span>)) {
-                    <span class="ident">std</span>::<span class="ident">cmp</span>::<span class="ident">Ordering</span>::<span class="ident">Equal</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>,
-                    <span class="ident">inequality</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">inequality</span>),
-                }
-            })
-            .<span class="ident">unwrap_or_else</span>(<span class="op">||</span> <span class="ident">probe</span>.<span class="ident">len</span>().<span class="ident">cmp</span>(<span class="kw-2">&amp;</span><span class="ident">tag</span>.<span class="ident">len</span>()))
-    }).<span class="ident">is_ok</span>()
+            <span class="ident">probe_bytes_iter</span>
+                .<span class="ident">zip</span>(<span class="ident">tag_bytes_iter</span>)
+                .<span class="ident">find_map</span>(<span class="op">|</span>(<span class="kw-2">&amp;</span><span class="ident">a</span>, <span class="kw-2">&amp;</span><span class="ident">b</span>)<span class="op">|</span> {
+                    <span class="comment">// We can compare case insensitively because the probes are</span>
+                    <span class="comment">// all lower case alpha strings.</span>
+                    <span class="kw">match</span> <span class="ident">a</span>.<span class="ident">cmp</span>(<span class="kw-2">&amp;</span>(<span class="ident">b</span> <span class="op">|</span> <span class="number">0x20</span>)) {
+                        <span class="ident">std</span>::<span class="ident">cmp</span>::<span class="ident">Ordering</span>::<span class="ident">Equal</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>,
+                        <span class="ident">inequality</span> <span class="op">=&gt;</span> <span class="prelude-val">Some</span>(<span class="ident">inequality</span>),
+                    }
+                })
+                .<span class="ident">unwrap_or_else</span>(<span class="op">||</span> <span class="ident">probe</span>.<span class="ident">len</span>().<span class="ident">cmp</span>(<span class="kw-2">&amp;</span><span class="ident">tag</span>.<span class="ident">len</span>()))
+        })
+        .<span class="ident">is_ok</span>()
 }
 
 <span class="doccomment">/// Assumes that `data` is preceded by `&lt;`.</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_html_type_7</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+    <span class="kw">let</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_html_block_inner</span>(<span class="ident">data</span>, <span class="bool-val">false</span>)<span class="question-mark">?</span>;
+    <span class="ident">scan_blank_line</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
+    <span class="prelude-val">Some</span>(<span class="ident">i</span>)
+}
+
+<span class="kw">fn</span> <span class="ident">scan_html_block_inner</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="ident">allow_newline</span>: <span class="ident">bool</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">close_tag_bytes</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>, <span class="string">b&#39;/&#39;</span>);
     <span class="kw">let</span> <span class="ident">l</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">close_tag_bytes</span>..], <span class="ident">is_ascii_alpha</span>);
-    <span class="kw">if</span> <span class="ident">l</span> <span class="op">==</span> <span class="number">0</span>  {
+    <span class="kw">if</span> <span class="ident">l</span> <span class="op">==</span> <span class="number">0</span> {
         <span class="kw">return</span> <span class="prelude-val">None</span>;
     }
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">close_tag_bytes</span> <span class="op">+</span> <span class="ident">l</span>;
@@ -2248,13 +2423,17 @@
 
     <span class="kw">if</span> <span class="ident">close_tag_bytes</span> <span class="op">==</span> <span class="number">0</span> {
         <span class="kw">loop</span> {
-            <span class="kw">let</span> <span class="ident">whitespace</span> <span class="op">=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..]);
+            <span class="kw">let</span> <span class="ident">whitespace_scanner</span> <span class="op">=</span>
+                <span class="op">|</span><span class="ident">c</span><span class="op">|</span> <span class="ident">is_ascii_whitespace</span>(<span class="ident">c</span>) <span class="op">&amp;&amp;</span> (<span class="ident">allow_newline</span> <span class="op">||</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\n&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">!=</span> <span class="string">b&#39;\r&#39;</span>);
+            <span class="kw">let</span> <span class="ident">whitespace</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="ident">whitespace_scanner</span>);
             <span class="ident">i</span> <span class="op">+=</span> <span class="ident">whitespace</span>;
             <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="string">b&#39;/&#39;</span>) <span class="op">|</span> <span class="prelude-val">Some</span>(<span class="string">b&#39;&gt;&#39;</span>) <span class="op">=</span> <span class="ident">data</span>.<span class="ident">get</span>(<span class="ident">i</span>) {
                 <span class="kw">break</span>;
             }
-            <span class="kw">if</span> <span class="ident">whitespace</span> <span class="op">==</span> <span class="number">0</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }
-            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_attribute</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
+            <span class="kw">if</span> <span class="ident">whitespace</span> <span class="op">==</span> <span class="number">0</span> {
+                <span class="kw">return</span> <span class="prelude-val">None</span>;
+            }
+            <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_attribute</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="ident">allow_newline</span>)<span class="question-mark">?</span>;
         }
     }
 
@@ -2266,32 +2445,16 @@
 
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="string">b&#39;&gt;&#39;</span>);
     <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="number">0</span> {
-        <span class="kw">return</span> <span class="prelude-val">None</span>;
+        <span class="prelude-val">None</span>
+    } <span class="kw">else</span> {
+        <span class="prelude-val">Some</span>(<span class="ident">i</span> <span class="op">+</span> <span class="ident">c</span>)
     }
-    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">c</span>;
-
-    <span class="ident">scan_blank_line</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..]).<span class="ident">map</span>(<span class="op">|</span><span class="kw">_</span><span class="op">|</span> <span class="ident">i</span>)
-}
-
-<span class="kw">fn</span> <span class="ident">scan_attribute</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="ident">data</span>);
-    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_attribute_name</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
-    <span class="ident">scan_attribute_value_spec</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..]).<span class="ident">map</span>(<span class="op">|</span><span class="ident">attr_valspec_bytes</span><span class="op">|</span> <span class="ident">attr_valspec_bytes</span> <span class="op">+</span> <span class="ident">i</span>)
-}
-
-<span class="kw">fn</span> <span class="ident">scan_attribute_value_spec</span>(<span class="ident">data</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>]) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
-    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="ident">data</span>);
-    <span class="kw">let</span> <span class="ident">eq</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..], <span class="string">b&#39;=&#39;</span>);
-    <span class="kw">if</span> <span class="ident">eq</span> <span class="op">==</span> <span class="number">0</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }
-    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">eq</span>;
-    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..]);
-    <span class="ident">i</span> <span class="op">+=</span> <span class="ident">scan_attribute_value</span>(<span class="kw-2">&amp;</span><span class="ident">data</span>[<span class="ident">i</span>..])<span class="question-mark">?</span>;
-    <span class="prelude-val">Some</span>(<span class="ident">i</span>)
 }
 
 <span class="doccomment">/// Returns (next_byte_offset, uri, type)</span>
 <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_autolink</span>(<span class="ident">text</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>, <span class="ident">start_ix</span>: <span class="ident">usize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span>(<span class="ident">usize</span>, <span class="ident">CowStr</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>, <span class="ident">LinkType</span>)<span class="op">&gt;</span> {
-    <span class="ident">scan_uri</span>(<span class="ident">text</span>, <span class="ident">start_ix</span>).<span class="ident">map</span>(<span class="op">|</span>(<span class="ident">bytes</span>, <span class="ident">uri</span>)<span class="op">|</span> (<span class="ident">bytes</span>, <span class="ident">uri</span>, <span class="ident">LinkType</span>::<span class="ident">Autolink</span>))
+    <span class="ident">scan_uri</span>(<span class="ident">text</span>, <span class="ident">start_ix</span>)
+        .<span class="ident">map</span>(<span class="op">|</span>(<span class="ident">bytes</span>, <span class="ident">uri</span>)<span class="op">|</span> (<span class="ident">bytes</span>, <span class="ident">uri</span>, <span class="ident">LinkType</span>::<span class="ident">Autolink</span>))
         .<span class="ident">or_else</span>(<span class="op">||</span> <span class="ident">scan_email</span>(<span class="ident">text</span>, <span class="ident">start_ix</span>).<span class="ident">map</span>(<span class="op">|</span>(<span class="ident">bytes</span>, <span class="ident">uri</span>)<span class="op">|</span> (<span class="ident">bytes</span>, <span class="ident">uri</span>, <span class="ident">LinkType</span>::<span class="ident">Email</span>)))
 }
 
@@ -2319,14 +2482,14 @@
 
     <span class="comment">// scheme length must be between 2 and 32 characters long. scheme</span>
     <span class="comment">// must be followed by colon</span>
-    <span class="kw">if</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="number">3</span> <span class="op">||</span> <span class="ident">i</span> <span class="op">&gt;</span> <span class="number">33</span>  {
+    <span class="kw">if</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="number">3</span> <span class="op">||</span> <span class="ident">i</span> <span class="op">&gt;</span> <span class="number">33</span> {
         <span class="kw">return</span> <span class="prelude-val">None</span>;
     }
 
     <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">ended</span> <span class="op">=</span> <span class="bool-val">false</span>;
     <span class="kw">while</span> <span class="ident">i</span> <span class="op">&lt;</span> <span class="ident">bytes</span>.<span class="ident">len</span>() {
         <span class="kw">match</span> <span class="ident">bytes</span>[<span class="ident">i</span>] {
-            <span class="string">b&#39;\0&#39;</span> ... <span class="string">b&#39; &#39;</span> <span class="op">=&gt;</span> {
+            <span class="string">b&#39;\0&#39;</span>..=<span class="string">b&#39; &#39;</span> <span class="op">=&gt;</span> {
                 <span class="ident">ended</span> <span class="op">=</span> <span class="bool-val">true</span>;
             }
             <span class="string">b&#39;&gt;&#39;</span> <span class="op">|</span> <span class="string">b&#39;&lt;&#39;</span> <span class="op">=&gt;</span> <span class="kw">break</span>,
@@ -2334,7 +2497,7 @@
             <span class="kw">_</span> <span class="op">=&gt;</span> (),
         }
         <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
-    };
+    }
 
     <span class="prelude-val">Some</span>((<span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">i</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">text</span>[<span class="ident">start_ix</span>..(<span class="ident">start_ix</span> <span class="op">+</span> <span class="ident">i</span>)].<span class="ident">into</span>()))
 }
@@ -2350,8 +2513,8 @@
         <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
         <span class="kw">match</span> <span class="ident">c</span> {
             <span class="ident">c</span> <span class="kw">if</span> <span class="ident">is_ascii_alphanumeric</span>(<span class="ident">c</span>) <span class="op">=&gt;</span> (),
-            <span class="string">b&#39;.&#39;</span> <span class="op">|</span> <span class="string">b&#39;!&#39;</span> <span class="op">|</span> <span class="string">b&#39;#&#39;</span> <span class="op">|</span> <span class="string">b&#39;$&#39;</span> <span class="op">|</span> <span class="string">b&#39;%&#39;</span> <span class="op">|</span> <span class="string">b&#39;&amp;&#39;</span> <span class="op">|</span> <span class="string">b&#39;\&#39;&#39;</span> <span class="op">|</span> <span class="string">b&#39;*&#39;</span> <span class="op">|</span> <span class="string">b&#39;+&#39;</span> <span class="op">|</span> <span class="string">b&#39;/&#39;</span> <span class="op">|</span>
-            <span class="string">b&#39;=&#39;</span> <span class="op">|</span> <span class="string">b&#39;?&#39;</span> <span class="op">|</span> <span class="string">b&#39;^&#39;</span> <span class="op">|</span> <span class="string">b&#39;_&#39;</span> <span class="op">|</span> <span class="string">b&#39;`&#39;</span> <span class="op">|</span> <span class="string">b&#39;{&#39;</span> <span class="op">|</span> <span class="string">b&#39;|&#39;</span> <span class="op">|</span> <span class="string">b&#39;}&#39;</span> <span class="op">|</span> <span class="string">b&#39;~&#39;</span> <span class="op">|</span> <span class="string">b&#39;-&#39;</span> <span class="op">=&gt;</span> (),
+            <span class="string">b&#39;.&#39;</span> <span class="op">|</span> <span class="string">b&#39;!&#39;</span> <span class="op">|</span> <span class="string">b&#39;#&#39;</span> <span class="op">|</span> <span class="string">b&#39;$&#39;</span> <span class="op">|</span> <span class="string">b&#39;%&#39;</span> <span class="op">|</span> <span class="string">b&#39;&amp;&#39;</span> <span class="op">|</span> <span class="string">b&#39;\&#39;&#39;</span> <span class="op">|</span> <span class="string">b&#39;*&#39;</span> <span class="op">|</span> <span class="string">b&#39;+&#39;</span> <span class="op">|</span> <span class="string">b&#39;/&#39;</span> <span class="op">|</span> <span class="string">b&#39;=&#39;</span> <span class="op">|</span> <span class="string">b&#39;?&#39;</span>
+            <span class="op">|</span> <span class="string">b&#39;^&#39;</span> <span class="op">|</span> <span class="string">b&#39;_&#39;</span> <span class="op">|</span> <span class="string">b&#39;`&#39;</span> <span class="op">|</span> <span class="string">b&#39;{&#39;</span> <span class="op">|</span> <span class="string">b&#39;|&#39;</span> <span class="op">|</span> <span class="string">b&#39;}&#39;</span> <span class="op">|</span> <span class="string">b&#39;~&#39;</span> <span class="op">|</span> <span class="string">b&#39;-&#39;</span> <span class="op">=&gt;</span> (),
             <span class="string">b&#39;@&#39;</span> <span class="op">=&gt;</span> <span class="kw">break</span>,
             <span class="kw">_</span> <span class="op">=&gt;</span> <span class="kw">return</span> <span class="prelude-val">None</span>,
         }
@@ -2373,7 +2536,7 @@
             <span class="ident">fresh_label</span> <span class="op">=</span> <span class="bool-val">false</span>;
             <span class="ident">i</span> <span class="op">+=</span> <span class="number">1</span>;
         }
-    
+
         <span class="kw">if</span> <span class="ident">i</span> <span class="op">==</span> <span class="ident">label_start_ix</span> <span class="op">||</span> <span class="ident">i</span> <span class="op">-</span> <span class="ident">label_start_ix</span> <span class="op">&gt;</span> <span class="number">63</span> <span class="op">||</span> <span class="ident">bytes</span>[<span class="ident">i</span> <span class="op">-</span> <span class="number">1</span>] <span class="op">==</span> <span class="string">b&#39;-&#39;</span> {
             <span class="kw">return</span> <span class="prelude-val">None</span>;
         }
@@ -2393,13 +2556,19 @@
 
 <span class="doccomment">/// Scan comment, declaration, or CDATA section, with initial &quot;&lt;!&quot; already consumed.</span>
 <span class="doccomment">/// Returns byte offset on match.</span>
-<span class="kw">fn</span> <span class="ident">scan_inline_html_comment</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+<span class="kw">fn</span> <span class="ident">scan_inline_html_comment</span>(
+    <span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>],
+    <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>,
+    <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">ix</span>)<span class="question-mark">?</span>;
     <span class="ident">ix</span> <span class="op">+=</span> <span class="number">1</span>;
     <span class="kw">match</span> <span class="ident">c</span> {
         <span class="string">b&#39;-&#39;</span> <span class="op">=&gt;</span> {
             <span class="kw">let</span> <span class="ident">dashes</span> <span class="op">=</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;-&#39;</span>);
-            <span class="kw">if</span> <span class="ident">dashes</span> <span class="op">&lt;</span> <span class="number">1</span> { <span class="kw">return</span> <span class="prelude-val">None</span>; }
+            <span class="kw">if</span> <span class="ident">dashes</span> <span class="op">&lt;</span> <span class="number">1</span> {
+                <span class="kw">return</span> <span class="prelude-val">None</span>;
+            }
             <span class="comment">// Saw &quot;&lt;!--&quot;, scan comment.</span>
             <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">dashes</span>;
             <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;&gt;&#39;</span>) <span class="op">==</span> <span class="number">1</span> {
@@ -2415,11 +2584,11 @@
                     } <span class="kw">else</span> {
                         <span class="prelude-val">None</span>
                     };
-                } 
+                }
             }
             <span class="prelude-val">None</span>
-        } 
-        <span class="string">b&#39;[&#39;</span> <span class="kw">if</span> <span class="ident">bytes</span>[<span class="ident">ix</span>..].<span class="ident">starts_with</span>(<span class="string">b&quot;CDATA[&quot;</span>) <span class="op">&amp;&amp;</span> <span class="ident">ix</span> <span class="op">&gt;</span> <span class="ident">scan_guard</span>.<span class="ident">cdata</span>  <span class="op">=&gt;</span> {
+        }
+        <span class="string">b&#39;[&#39;</span> <span class="kw">if</span> <span class="ident">bytes</span>[<span class="ident">ix</span>..].<span class="ident">starts_with</span>(<span class="string">b&quot;CDATA[&quot;</span>) <span class="op">&amp;&amp;</span> <span class="ident">ix</span> <span class="op">&gt;</span> <span class="ident">scan_guard</span>.<span class="ident">cdata</span> <span class="op">=&gt;</span> {
             <span class="ident">ix</span> <span class="op">+=</span> <span class="string">b&quot;CDATA[&quot;</span>.<span class="ident">len</span>();
             <span class="ident">ix</span> <span class="op">=</span> <span class="ident">memchr</span>(<span class="string">b&#39;]&#39;</span>, <span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]).<span class="ident">map_or</span>(<span class="ident">bytes</span>.<span class="ident">len</span>(), <span class="op">|</span><span class="ident">x</span><span class="op">|</span> <span class="ident">ix</span> <span class="op">+</span> <span class="ident">x</span>);
             <span class="kw">let</span> <span class="ident">close_brackets</span> <span class="op">=</span> <span class="ident">scan_ch_repeat</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;]&#39;</span>);
@@ -2432,7 +2601,7 @@
                 <span class="prelude-val">Some</span>(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)
             }
         }
-        <span class="string">b&#39;A&#39;</span> ... <span class="string">b&#39;Z&#39;</span> <span class="kw">if</span> <span class="ident">ix</span> <span class="op">&gt;</span> <span class="ident">scan_guard</span>.<span class="ident">declaration</span> <span class="op">=&gt;</span> {
+        <span class="string">b&#39;A&#39;</span>..=<span class="string">b&#39;Z&#39;</span> <span class="kw">if</span> <span class="ident">ix</span> <span class="op">&gt;</span> <span class="ident">scan_guard</span>.<span class="ident">declaration</span> <span class="op">=&gt;</span> {
             <span class="comment">// Scan declaration.</span>
             <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="op">|</span><span class="ident">c</span><span class="op">|</span> <span class="ident">c</span> <span class="op">&gt;=</span> <span class="string">b&#39;A&#39;</span> <span class="op">&amp;&amp;</span> <span class="ident">c</span> <span class="op">&lt;=</span> <span class="string">b&#39;Z&#39;</span>);
             <span class="kw">let</span> <span class="ident">whitespace</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_whitespace</span>);
@@ -2454,7 +2623,11 @@
 
 <span class="doccomment">/// Scan processing directive, with initial &quot;&lt;?&quot; already consumed.</span>
 <span class="doccomment">/// Returns the next byte offset on success.</span>
-<span class="kw">fn</span> <span class="ident">scan_inline_html_processing</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
+<span class="kw">fn</span> <span class="ident">scan_inline_html_processing</span>(
+    <span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>],
+    <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>,
+    <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">if</span> <span class="ident">ix</span> <span class="op">&lt;=</span> <span class="ident">scan_guard</span>.<span class="ident">processing</span> {
         <span class="kw">return</span> <span class="prelude-val">None</span>;
     }
@@ -2469,57 +2642,19 @@
 }
 
 <span class="doccomment">/// Returns the next byte offset on success.</span>
-<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_inline_html</span>(<span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>], <span class="kw-2">mut</span> <span class="ident">ix</span>: <span class="ident">usize</span>, <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>)
-    <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span>
-{
+<span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">scan_inline_html</span>(
+    <span class="ident">bytes</span>: <span class="kw-2">&amp;</span>[<span class="ident">u8</span>],
+    <span class="ident">ix</span>: <span class="ident">usize</span>,
+    <span class="ident">scan_guard</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">HtmlScanGuard</span>,
+) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span> {
     <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">ix</span>)<span class="question-mark">?</span>;
-    <span class="ident">ix</span> <span class="op">+=</span> <span class="number">1</span>;
-
-    <span class="kw">match</span> <span class="ident">c</span> {
-        <span class="string">b&#39;!&#39;</span> <span class="op">=&gt;</span> <span class="ident">scan_inline_html_comment</span>(<span class="ident">bytes</span>, <span class="ident">ix</span>, <span class="ident">scan_guard</span>),
-        <span class="string">b&#39;?&#39;</span> <span class="op">=&gt;</span> <span class="ident">scan_inline_html_processing</span>(<span class="ident">bytes</span>, <span class="ident">ix</span>, <span class="ident">scan_guard</span>),
-        <span class="string">b&#39;/&#39;</span> <span class="op">=&gt;</span> {
-            <span class="kw">let</span> <span class="ident">next_byte</span> <span class="op">=</span> <span class="kw-2">*</span><span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">ix</span>)<span class="question-mark">?</span>;
-            <span class="kw">if</span> <span class="op">!</span><span class="ident">is_ascii_alpha</span>(<span class="ident">next_byte</span>) {
-                <span class="kw">return</span> <span class="prelude-val">None</span>;
-            }
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="number">1</span>;
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_letterdigitdash</span>);
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_whitespace</span>);
-            <span class="kw">if</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;&gt;&#39;</span>) <span class="op">==</span> <span class="number">1</span> {
-                <span class="prelude-val">Some</span>(<span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>)
-            } <span class="kw">else</span> {
-                <span class="prelude-val">None</span>
-            }
-        }
-        <span class="ident">c</span> <span class="kw">if</span> <span class="ident">is_ascii_alpha</span>(<span class="ident">c</span>) <span class="op">=&gt;</span> {
-            <span class="comment">// open tag (first character of tag consumed)</span>
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_letterdigitdash</span>);
-            <span class="comment">// TODO: check if we can share code with scanners::scan_html_type_7</span>
-
-            <span class="kw">loop</span> {
-                <span class="kw">let</span> <span class="ident">whitespace</span> <span class="op">=</span> <span class="ident">scan_while</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="ident">is_ascii_whitespace</span>);
-                <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">whitespace</span>;
-                <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="string">b&#39;/&#39;</span>) <span class="op">|</span> <span class="prelude-val">Some</span>(<span class="string">b&#39;&gt;&#39;</span>) <span class="op">=</span> <span class="ident">bytes</span>.<span class="ident">get</span>(<span class="ident">ix</span>) {
-                    <span class="kw">break</span>;
-                }
-                <span class="kw">if</span> <span class="ident">whitespace</span> <span class="op">==</span> <span class="number">0</span> {
-                    <span class="kw">return</span> <span class="prelude-val">None</span>;
-                }
-                <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_inline_attribute</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..])<span class="question-mark">?</span>;
-            }
-
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_whitespace_no_nl</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..]);
-            <span class="ident">ix</span> <span class="op">+=</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;/&#39;</span>);
-
-            <span class="kw">let</span> <span class="ident">c</span> <span class="op">=</span> <span class="ident">scan_ch</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="string">b&#39;&gt;&#39;</span>);
-            <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="number">0</span> {
-                <span class="prelude-val">None</span>
-            } <span class="kw">else</span> {
-                <span class="prelude-val">Some</span>(<span class="ident">ix</span> <span class="op">+</span> <span class="ident">c</span>)
-            }
-        }
-        <span class="kw">_</span> <span class="op">=&gt;</span> <span class="prelude-val">None</span>,
+    <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;!&#39;</span> {
+        <span class="ident">scan_inline_html_comment</span>(<span class="ident">bytes</span>, <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">scan_guard</span>)
+    } <span class="kw">else</span> <span class="kw">if</span> <span class="ident">c</span> <span class="op">==</span> <span class="string">b&#39;?&#39;</span> {
+        <span class="ident">scan_inline_html_processing</span>(<span class="ident">bytes</span>, <span class="ident">ix</span> <span class="op">+</span> <span class="number">1</span>, <span class="ident">scan_guard</span>)
+    } <span class="kw">else</span> {
+        <span class="kw">let</span> <span class="ident">i</span> <span class="op">=</span> <span class="ident">scan_html_block_inner</span>(<span class="kw-2">&amp;</span><span class="ident">bytes</span>[<span class="ident">ix</span>..], <span class="bool-val">true</span>)<span class="question-mark">?</span>;
+        <span class="prelude-val">Some</span>(<span class="ident">i</span> <span class="op">+</span> <span class="ident">ix</span>)
     }
 }
 
@@ -2528,7 +2663,14 @@
     <span class="kw">use</span> <span class="kw">super</span>::<span class="kw-2">*</span>;
     <span class="attribute">#[<span class="ident">test</span>]</span>
     <span class="kw">fn</span> <span class="ident">overflow_list</span>() {
-        <span class="macro">assert</span><span class="macro">!</span>(<span class="ident">scan_listitem</span>(<span class="string">b&quot;4444444444444444444444444444444444444444444444444444444444!&quot;</span>).<span class="ident">is_none</span>());
+        <span class="macro">assert</span><span class="macro">!</span>(
+            <span class="ident">scan_listitem</span>(<span class="string">b&quot;4444444444444444444444444444444444444444444444444444444444!&quot;</span>).<span class="ident">is_none</span>()
+        );
+    }
+
+    <span class="attribute">#[<span class="ident">test</span>]</span>
+    <span class="kw">fn</span> <span class="ident">overflow_by_addition</span>() {
+        <span class="macro">assert</span><span class="macro">!</span>(<span class="ident">scan_listitem</span>(<span class="string">b&quot;1844674407370955161615!&quot;</span>).<span class="ident">is_none</span>());
     }
 }
 </pre></div>

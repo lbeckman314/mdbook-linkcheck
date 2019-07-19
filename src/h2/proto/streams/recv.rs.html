@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/h2-0.1.24/src/proto/streams/recv.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>recv.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../../../normalize.css"><link rel="stylesheet" type="text/css" href="../../../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../../../dark.css"><link rel="stylesheet" type="text/css" href="../../../../light.css" id="themeStyle"><script src="../../../../storage.js"></script><noscript><link rel="stylesheet" href="../../../../noscript.css"></noscript><link rel="shortcut icon" href="../../../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../../../h2/index.html'><img src='../../../../rust-logo.png' alt='logo' width='100'></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../../../settings.html"><img src="../../../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source to the Rust file `/home/travis/.cargo/registry/src/github.com-1ecc6299db9ec823/h2-0.1.25/src/proto/streams/recv.rs`."><meta name="keywords" content="rust, rustlang, rust-lang"><title>recv.rs.html -- source</title><link rel="stylesheet" type="text/css" href="../../../../normalize.css"><link rel="stylesheet" type="text/css" href="../../../../rustdoc.css" id="mainThemeStyle"><link rel="stylesheet" type="text/css" href="../../../../dark.css"><link rel="stylesheet" type="text/css" href="../../../../light.css" id="themeStyle"><script src="../../../../storage.js"></script><noscript><link rel="stylesheet" href="../../../../noscript.css"></noscript><link rel="shortcut icon" href="../../../../favicon.ico"><style type="text/css">#crate-search{background-image:url("../../../../down-arrow.svg");}</style></head><body class="rustdoc source"><!--[if lte IE 8]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="sidebar-menu">&#9776;</div><a href='../../../../h2/index.html'><div class='logo-container'><img src='../../../../rust-logo.png' alt='logo'></div></a></nav><div class="theme-picker"><button id="theme-picker" aria-label="Pick another theme!"><img src="../../../../brush.svg" width="18" alt="Pick another theme!"></button><div id="theme-choices"></div></div><script src="../../../../theme.js"></script><nav class="sub"><form class="search-form js-only"><div class="search-container"><div><select id="crate-search"><option value="All crates">All crates</option></select><input class="search-input" name="search" autocomplete="off" spellcheck="false" placeholder="Click or press ‘S’ to search, ‘?’ for more options…" type="search"></div><a id="settings-menu" href="../../../../settings.html"><img src="../../../../wheel.svg" width="18" alt="Change settings"></a></div></form></nav><section id="main" class="content"><pre class="line-numbers"><span id="1">   1</span>
 <span id="2">   2</span>
 <span id="3">   3</span>
 <span id="4">   4</span>
@@ -1086,6 +1086,26 @@
 <span id="1086">1086</span>
 <span id="1087">1087</span>
 <span id="1088">1088</span>
+<span id="1089">1089</span>
+<span id="1090">1090</span>
+<span id="1091">1091</span>
+<span id="1092">1092</span>
+<span id="1093">1093</span>
+<span id="1094">1094</span>
+<span id="1095">1095</span>
+<span id="1096">1096</span>
+<span id="1097">1097</span>
+<span id="1098">1098</span>
+<span id="1099">1099</span>
+<span id="1100">1100</span>
+<span id="1101">1101</span>
+<span id="1102">1102</span>
+<span id="1103">1103</span>
+<span id="1104">1104</span>
+<span id="1105">1105</span>
+<span id="1106">1106</span>
+<span id="1107">1107</span>
+<span id="1108">1108</span>
 </pre><div class="example-wrap"><pre class="rust ">
 <span class="kw">use</span> <span class="kw">super</span>::<span class="kw-2">*</span>;
 <span class="kw">use</span> {<span class="ident">frame</span>, <span class="ident">proto</span>};
@@ -1605,27 +1625,18 @@
             <span class="ident">stream</span>.<span class="ident">recv_flow</span>.<span class="ident">window_size</span>()
         );
 
-        <span class="comment">// Ensure that there is enough capacity on the connection before acting</span>
-        <span class="comment">// on the stream.</span>
-        <span class="self">self</span>.<span class="ident">consume_connection_window</span>(<span class="ident">sz</span>)<span class="question-mark">?</span>;
 
         <span class="kw">if</span> <span class="ident">is_ignoring_frame</span> {
             <span class="macro">trace</span><span class="macro">!</span>(
                 <span class="string">&quot;recv_data; frame ignored on locally reset {:?} for some time&quot;</span>,
                 <span class="ident">stream</span>.<span class="ident">id</span>,
             );
-            <span class="comment">// we just checked for enough connection window capacity, and</span>
-            <span class="comment">// consumed it. Since we are ignoring this frame &quot;for some time&quot;,</span>
-            <span class="comment">// we aren&#39;t returning the frame to the user. That means they</span>
-            <span class="comment">// have no way to release the capacity back to the connection. So</span>
-            <span class="comment">// we have to release it automatically.</span>
-            <span class="comment">//</span>
-            <span class="comment">// This call doesn&#39;t send a WINDOW_UPDATE immediately, just marks</span>
-            <span class="comment">// the capacity as available to be reclaimed. When the available</span>
-            <span class="comment">// capacity meets a threshold, a WINDOW_UPDATE is then sent.</span>
-            <span class="self">self</span>.<span class="ident">release_connection_capacity</span>(<span class="ident">sz</span>, <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="prelude-val">None</span>);
-            <span class="kw">return</span> <span class="prelude-val">Ok</span>(());
+            <span class="kw">return</span> <span class="self">self</span>.<span class="ident">ignore_data</span>(<span class="ident">sz</span>);
         }
+
+        <span class="comment">// Ensure that there is enough capacity on the connection before acting</span>
+        <span class="comment">// on the stream.</span>
+        <span class="self">self</span>.<span class="ident">consume_connection_window</span>(<span class="ident">sz</span>)<span class="question-mark">?</span>;
 
         <span class="kw">if</span> <span class="ident">stream</span>.<span class="ident">recv_flow</span>.<span class="ident">window_size</span>() <span class="op">&lt;</span> <span class="ident">sz</span> {
             <span class="comment">// http://httpwg.org/specs/rfc7540.html#WINDOW_UPDATE</span>
@@ -1686,6 +1697,22 @@
         <span class="ident">stream</span>.<span class="ident">notify_recv</span>();
 
         <span class="prelude-val">Ok</span>(())
+    }
+
+    <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">ignore_data</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">sz</span>: <span class="ident">WindowSize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span>(), <span class="ident">RecvError</span><span class="op">&gt;</span> {
+        <span class="comment">// Ensure that there is enough capacity on the connection...</span>
+        <span class="self">self</span>.<span class="ident">consume_connection_window</span>(<span class="ident">sz</span>)<span class="question-mark">?</span>;
+
+        <span class="comment">// Since we are ignoring this frame,</span>
+        <span class="comment">// we aren&#39;t returning the frame to the user. That means they</span>
+        <span class="comment">// have no way to release the capacity back to the connection. So</span>
+        <span class="comment">// we have to release it automatically.</span>
+        <span class="comment">//</span>
+        <span class="comment">// This call doesn&#39;t send a WINDOW_UPDATE immediately, just marks</span>
+        <span class="comment">// the capacity as available to be reclaimed. When the available</span>
+        <span class="comment">// capacity meets a threshold, a WINDOW_UPDATE is then sent.</span>
+        <span class="self">self</span>.<span class="ident">release_connection_capacity</span>(<span class="ident">sz</span>, <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="prelude-val">None</span>);
+        <span class="kw">return</span> <span class="prelude-val">Ok</span>(());
     }
 
     <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">consume_connection_window</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>, <span class="ident">sz</span>: <span class="ident">WindowSize</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span>(), <span class="ident">RecvError</span><span class="op">&gt;</span> {
@@ -1842,11 +1869,24 @@
         <span class="self">self</span>.<span class="ident">max_stream_id</span>
     }
 
-    <span class="kw">fn</span> <span class="ident">next_stream_id</span>(<span class="kw-2">&amp;</span><span class="self">self</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span><span class="ident">StreamId</span>, <span class="ident">RecvError</span><span class="op">&gt;</span> {
+    <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">next_stream_id</span>(<span class="kw-2">&amp;</span><span class="self">self</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span><span class="ident">StreamId</span>, <span class="ident">RecvError</span><span class="op">&gt;</span> {
         <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="ident">id</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">next_stream_id</span> {
             <span class="prelude-val">Ok</span>(<span class="ident">id</span>)
         } <span class="kw">else</span> {
             <span class="prelude-val">Err</span>(<span class="ident">RecvError</span>::<span class="ident">Connection</span>(<span class="ident">Reason</span>::<span class="ident">PROTOCOL_ERROR</span>))
+        }
+    }
+
+    <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">may_have_created_stream</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">id</span>: <span class="ident">StreamId</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
+        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="ident">next_id</span>) <span class="op">=</span> <span class="self">self</span>.<span class="ident">next_stream_id</span> {
+            <span class="comment">// Peer::is_local_init should have been called beforehand</span>
+            <span class="macro">debug_assert_eq</span><span class="macro">!</span>(
+                <span class="ident">id</span>.<span class="ident">is_server_initiated</span>(),
+                <span class="ident">next_id</span>.<span class="ident">is_server_initiated</span>(),
+            );
+            <span class="ident">id</span> <span class="op">&lt;</span> <span class="ident">next_id</span>
+        } <span class="kw">else</span> {
+            <span class="bool-val">true</span>
         }
     }
 
