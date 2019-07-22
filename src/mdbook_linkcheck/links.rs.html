@@ -116,123 +116,261 @@
 <span id="116">116</span>
 <span id="117">117</span>
 <span id="118">118</span>
+<span id="119">119</span>
+<span id="120">120</span>
+<span id="121">121</span>
+<span id="122">122</span>
+<span id="123">123</span>
+<span id="124">124</span>
+<span id="125">125</span>
+<span id="126">126</span>
+<span id="127">127</span>
+<span id="128">128</span>
+<span id="129">129</span>
+<span id="130">130</span>
+<span id="131">131</span>
+<span id="132">132</span>
+<span id="133">133</span>
+<span id="134">134</span>
+<span id="135">135</span>
+<span id="136">136</span>
+<span id="137">137</span>
+<span id="138">138</span>
+<span id="139">139</span>
+<span id="140">140</span>
+<span id="141">141</span>
+<span id="142">142</span>
+<span id="143">143</span>
+<span id="144">144</span>
+<span id="145">145</span>
+<span id="146">146</span>
+<span id="147">147</span>
+<span id="148">148</span>
+<span id="149">149</span>
+<span id="150">150</span>
+<span id="151">151</span>
+<span id="152">152</span>
+<span id="153">153</span>
+<span id="154">154</span>
+<span id="155">155</span>
+<span id="156">156</span>
+<span id="157">157</span>
+<span id="158">158</span>
+<span id="159">159</span>
+<span id="160">160</span>
+<span id="161">161</span>
+<span id="162">162</span>
+<span id="163">163</span>
+<span id="164">164</span>
+<span id="165">165</span>
+<span id="166">166</span>
+<span id="167">167</span>
+<span id="168">168</span>
+<span id="169">169</span>
+<span id="170">170</span>
+<span id="171">171</span>
+<span id="172">172</span>
+<span id="173">173</span>
+<span id="174">174</span>
+<span id="175">175</span>
+<span id="176">176</span>
+<span id="177">177</span>
+<span id="178">178</span>
+<span id="179">179</span>
+<span id="180">180</span>
+<span id="181">181</span>
+<span id="182">182</span>
+<span id="183">183</span>
+<span id="184">184</span>
+<span id="185">185</span>
+<span id="186">186</span>
+<span id="187">187</span>
 </pre><div class="example-wrap"><pre class="rust ">
-<span class="kw">use</span> <span class="ident">mdbook</span>::<span class="ident">book</span>::<span class="ident">Chapter</span>;
-<span class="kw">use</span> <span class="ident">memchr</span>::<span class="ident">Memchr</span>;
-<span class="kw">use</span> <span class="ident">pulldown_cmark</span>::{<span class="ident">Event</span>, <span class="ident">Parser</span>, <span class="ident">Tag</span>};
-<span class="kw">use</span> <span class="ident">std</span>::<span class="ident">fmt</span>::{<span class="self">self</span>, <span class="ident">Display</span>, <span class="ident">Formatter</span>};
-<span class="kw">use</span> <span class="ident">std</span>::<span class="ident">cmp</span>::<span class="ident">Ordering</span>;
+<span class="kw">use</span> <span class="ident">codespan</span>::{<span class="ident">ByteIndex</span>, <span class="ident">ByteOffset</span>, <span class="ident">ByteSpan</span>, <span class="ident">CodeMap</span>, <span class="ident">FileMap</span>};
+<span class="kw">use</span> <span class="ident">http</span>::<span class="ident">uri</span>::{<span class="ident">Parts</span>, <span class="ident">Uri</span>};
+<span class="kw">use</span> <span class="ident">pulldown_cmark</span>::{<span class="ident">Event</span>, <span class="ident">OffsetIter</span>, <span class="ident">Parser</span>, <span class="ident">Tag</span>};
+<span class="kw">use</span> <span class="ident">std</span>::{
+    <span class="ident">fmt</span>::{<span class="self">self</span>, <span class="ident">Debug</span>, <span class="ident">Formatter</span>},
+    <span class="ident">path</span>::{<span class="ident">Path</span>, <span class="ident">PathBuf</span>},
+    <span class="ident">sync</span>::<span class="ident">Arc</span>,
+};
 
-<span class="doccomment">/// Information about a link in one of the book&#39;s chapters.</span>
-<span class="attribute">#[<span class="ident">derive</span>(<span class="ident">Debug</span>, <span class="ident">Clone</span>)]</span>
-<span class="kw">pub</span> <span class="kw">struct</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">pub</span> <span class="ident">url</span>: <span class="ident">String</span>,
-    <span class="kw">pub</span> <span class="ident">offset</span>: <span class="ident">usize</span>,
-    <span class="kw">pub</span> <span class="ident">chapter</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">Chapter</span>,
+<span class="doccomment">/// A single link, and where it was found in the parent document.</span>
+<span class="attribute">#[<span class="ident">derive</span>(<span class="ident">Clone</span>)]</span>
+<span class="kw">pub</span> <span class="kw">struct</span> <span class="ident">Link</span> {
+    <span class="doccomment">/// The link itself.</span>
+    <span class="kw">pub</span> <span class="ident">uri</span>: <span class="ident">Uri</span>,
+    <span class="doccomment">/// Where the link lies in its original text.</span>
+    <span class="kw">pub</span> <span class="ident">span</span>: <span class="ident">ByteSpan</span>,
+    <span class="doccomment">/// The [`FileMap`] this link was originally found in.</span>
+    <span class="kw">pub</span> <span class="ident">file</span>: <span class="ident">Arc</span><span class="op">&lt;</span><span class="ident">FileMap</span><span class="op">&gt;</span>,
 }
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">line_number</span>(<span class="kw-2">&amp;</span><span class="self">self</span>) <span class="op">-&gt;</span> <span class="ident">usize</span> {
-        <span class="kw">let</span> <span class="ident">content</span> <span class="op">=</span> <span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">chapter</span>.<span class="ident">content</span>;
-        <span class="kw">if</span> <span class="self">self</span>.<span class="ident">offset</span> <span class="op">&gt;</span> <span class="ident">content</span>.<span class="ident">len</span>() {
-            <span class="macro">panic</span><span class="macro">!</span>(
-                <span class="string">&quot;Link has invalid offset. Got {} but chapter is only {} bytes long.&quot;</span>,
-                <span class="self">self</span>.<span class="ident">offset</span>,
-                <span class="self">self</span>.<span class="ident">chapter</span>.<span class="ident">content</span>.<span class="ident">len</span>()
+<span class="kw">impl</span> <span class="ident">Link</span> {
+    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">parse</span>(
+        <span class="ident">uri</span>: <span class="kw-2">&amp;</span><span class="ident">str</span>,
+        <span class="ident">range</span>: <span class="ident">std</span>::<span class="ident">ops</span>::<span class="ident">Range</span><span class="op">&lt;</span><span class="ident">usize</span><span class="op">&gt;</span>,
+        <span class="ident">file</span>: <span class="ident">Arc</span><span class="op">&lt;</span><span class="ident">FileMap</span><span class="op">&gt;</span>,
+        <span class="ident">base_offset</span>: <span class="ident">ByteOffset</span>,
+    ) <span class="op">-&gt;</span> <span class="prelude-ty">Result</span><span class="op">&lt;</span><span class="ident">Link</span>, <span class="ident">http</span>::<span class="ident">Error</span><span class="op">&gt;</span> {
+        <span class="kw">let</span> <span class="ident">start</span> <span class="op">=</span> <span class="ident">ByteIndex</span>(<span class="ident">range</span>.<span class="ident">start</span> <span class="kw">as</span> <span class="ident">u32</span>) <span class="op">+</span> <span class="ident">base_offset</span>;
+        <span class="kw">let</span> <span class="ident">end</span> <span class="op">=</span> <span class="ident">ByteIndex</span>(<span class="ident">range</span>.<span class="ident">end</span> <span class="kw">as</span> <span class="ident">u32</span>) <span class="op">+</span> <span class="ident">base_offset</span>;
+        <span class="kw">let</span> <span class="ident">span</span> <span class="op">=</span> <span class="ident">ByteSpan</span>::<span class="ident">new</span>(<span class="ident">start</span>, <span class="ident">end</span>);
+
+        <span class="comment">// it might be a valid URI already</span>
+        <span class="kw">if</span> <span class="kw">let</span> <span class="prelude-val">Ok</span>(<span class="ident">uri</span>) <span class="op">=</span> <span class="ident">uri</span>.<span class="ident">parse</span>() {
+            <span class="kw">return</span> <span class="prelude-val">Ok</span>(<span class="ident">Link</span> { <span class="ident">uri</span>, <span class="ident">span</span>, <span class="ident">file</span> });
+        }
+
+        <span class="comment">// otherwise, treat it like a relative path with no authority or scheme</span>
+        <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">parts</span> <span class="op">=</span> <span class="ident">Parts</span>::<span class="ident">default</span>();
+        <span class="ident">parts</span>.<span class="ident">path_and_query</span> <span class="op">=</span> <span class="prelude-val">Some</span>(<span class="ident">uri</span>.<span class="ident">parse</span>()<span class="question-mark">?</span>);
+        <span class="kw">let</span> <span class="ident">uri</span> <span class="op">=</span> <span class="ident">Uri</span>::<span class="ident">from_parts</span>(<span class="ident">parts</span>)<span class="question-mark">?</span>;
+
+        <span class="prelude-val">Ok</span>(<span class="ident">Link</span> { <span class="ident">uri</span>, <span class="ident">span</span>, <span class="ident">file</span> })
+    }
+
+    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn</span> <span class="ident">as_filesystem_path</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">root_dir</span>: <span class="kw-2">&amp;</span><span class="ident">Path</span>) <span class="op">-&gt;</span> <span class="ident">PathBuf</span> {
+        <span class="macro">debug_assert</span><span class="macro">!</span>(
+            <span class="self">self</span>.<span class="ident">uri</span>.<span class="ident">scheme_str</span>().<span class="ident">is_none</span>()
+                <span class="op">||</span> <span class="self">self</span>.<span class="ident">uri</span>.<span class="ident">scheme_str</span>() <span class="op">==</span> <span class="prelude-val">Some</span>(<span class="string">&quot;file&quot;</span>),
+            <span class="string">&quot;this operation only makes sense for file URIs&quot;</span>
+        );
+
+        <span class="kw">let</span> <span class="ident">path</span> <span class="op">=</span> <span class="ident">Path</span>::<span class="ident">new</span>(<span class="self">self</span>.<span class="ident">uri</span>.<span class="ident">path</span>());
+
+        <span class="kw">if</span> <span class="ident">path</span>.<span class="ident">is_absolute</span>() {
+            <span class="comment">// absolute paths are resolved by joining the root and the path.</span>
+            <span class="comment">// Note that you can&#39;t use Path::join() with another absolute path</span>
+            <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">full_path</span> <span class="op">=</span> <span class="ident">root_dir</span>.<span class="ident">to_path_buf</span>();
+            <span class="ident">full_path</span>.<span class="ident">extend</span>(
+                <span class="ident">path</span>.<span class="ident">components</span>()
+                    .<span class="ident">filter</span>(<span class="op">|</span><span class="kw-2">&amp;</span><span class="ident">c</span><span class="op">|</span> <span class="ident">c</span> <span class="op">!=</span> <span class="ident">std</span>::<span class="ident">path</span>::<span class="ident">Component</span>::<span class="ident">RootDir</span>),
             );
+            <span class="ident">full_path</span>
+        } <span class="kw">else</span> {
+            <span class="comment">// This link is relative to the file it was written in (or rather,</span>
+            <span class="comment">// that file&#39;s parent directory)</span>
+            <span class="kw">let</span> <span class="ident">parent_dir</span> <span class="op">=</span> <span class="kw">match</span> <span class="self">self</span>.<span class="ident">file</span>.<span class="ident">name</span>().<span class="ident">as_ref</span>().<span class="ident">parent</span>() {
+                <span class="prelude-val">Some</span>(<span class="ident">p</span>) <span class="op">=&gt;</span> <span class="ident">root_dir</span>.<span class="ident">join</span>(<span class="ident">p</span>),
+                <span class="prelude-val">None</span> <span class="op">=&gt;</span> <span class="ident">root_dir</span>.<span class="ident">to_path_buf</span>(),
+            };
+            <span class="ident">parent_dir</span>.<span class="ident">join</span>(<span class="ident">path</span>)
         }
-
-        <span class="ident">Memchr</span>::<span class="ident">new</span>(<span class="string">b&#39;\n&#39;</span>, <span class="ident">content</span>[..<span class="self">self</span>.<span class="ident">offset</span>].<span class="ident">as_bytes</span>()).<span class="ident">count</span>() <span class="op">+</span> <span class="number">1</span>
     }
 }
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Display</span> <span class="kw">for</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">fn</span> <span class="ident">fmt</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">f</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">Formatter</span>) <span class="op">-&gt;</span> <span class="ident">fmt</span>::<span class="prelude-ty">Result</span> {
-        <span class="macro">write</span><span class="macro">!</span>(
-            <span class="ident">f</span>,
-            <span class="string">&quot;\&quot;{}\&quot; in {}#{}&quot;</span>,
-            <span class="self">self</span>.<span class="ident">url</span>,
-            <span class="self">self</span>.<span class="ident">chapter</span>.<span class="ident">path</span>.<span class="ident">display</span>(),
-            <span class="self">self</span>.<span class="ident">line_number</span>()
-        )
+<span class="kw">impl</span> <span class="ident">PartialEq</span> <span class="kw">for</span> <span class="ident">Link</span> {
+    <span class="kw">fn</span> <span class="ident">eq</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">other</span>: <span class="kw-2">&amp;</span><span class="self">Self</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
+        <span class="self">self</span>.<span class="ident">uri</span> <span class="op">==</span> <span class="ident">other</span>.<span class="ident">uri</span>
+            <span class="op">&amp;&amp;</span> <span class="self">self</span>.<span class="ident">span</span> <span class="op">==</span> <span class="ident">other</span>.<span class="ident">span</span>
+            <span class="op">&amp;&amp;</span> <span class="ident">Arc</span>::<span class="ident">ptr_eq</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">file</span>, <span class="kw-2">&amp;</span><span class="ident">other</span>.<span class="ident">file</span>)
     }
 }
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">PartialEq</span> <span class="kw">for</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">fn</span> <span class="ident">eq</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">other</span>: <span class="kw-2">&amp;</span><span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">bool</span> {
-        <span class="self">self</span>.<span class="ident">url</span>.<span class="ident">eq</span>(<span class="kw-2">&amp;</span><span class="ident">other</span>.<span class="ident">url</span>)
+<span class="kw">impl</span> <span class="ident">Debug</span> <span class="kw">for</span> <span class="ident">Link</span> {
+    <span class="kw">fn</span> <span class="ident">fmt</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">f</span>: <span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="ident">Formatter</span><span class="op">&lt;</span><span class="lifetime">&#39;_</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">fmt</span>::<span class="prelude-ty">Result</span> {
+        <span class="kw">let</span> <span class="ident">Link</span> { <span class="ident">uri</span>, <span class="ident">span</span>, <span class="ident">file</span>: <span class="kw">_</span> } <span class="op">=</span> <span class="self">self</span>;
+
+        <span class="ident">f</span>.<span class="ident">debug_struct</span>(<span class="string">&quot;Link&quot;</span>)
+            .<span class="ident">field</span>(<span class="string">&quot;uri&quot;</span>, <span class="ident">uri</span>)
+            .<span class="ident">field</span>(<span class="string">&quot;span&quot;</span>, <span class="ident">span</span>)
+            .<span class="ident">finish</span>()
     }
 }
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Eq</span> <span class="kw">for</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {}
+<span class="doccomment">/// Search every file in the [`CodeMap`] and collate all the links that are</span>
+<span class="doccomment">/// found.</span>
+<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">extract_links</span>(<span class="ident">map</span>: <span class="kw-2">&amp;</span><span class="ident">CodeMap</span>) <span class="op">-&gt;</span> <span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Link</span><span class="op">&gt;</span> {
+    <span class="ident">map</span>.<span class="ident">iter</span>().<span class="ident">flat_map</span>(<span class="op">|</span><span class="ident">f</span><span class="op">|</span> <span class="ident">Links</span>::<span class="ident">new</span>(<span class="ident">f</span>)).<span class="ident">collect</span>()
+}
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">PartialOrd</span> <span class="kw">for</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">fn</span> <span class="ident">partial_cmp</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">other</span>: <span class="kw-2">&amp;</span><span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="ident">Ordering</span><span class="op">&gt;</span> {
-        <span class="prelude-val">Some</span>(<span class="self">self</span>.<span class="ident">cmp</span>(<span class="ident">other</span>))
+<span class="kw">struct</span> <span class="ident">Links</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
+    <span class="ident">events</span>: <span class="ident">OffsetIter</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>,
+    <span class="ident">file</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">Arc</span><span class="op">&lt;</span><span class="ident">FileMap</span><span class="op">&gt;</span>,
+    <span class="ident">base_offset</span>: <span class="ident">ByteOffset</span>,
+}
+
+<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Links</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
+    <span class="kw">fn</span> <span class="ident">new</span>(<span class="ident">file</span>: <span class="kw-2">&amp;</span><span class="lifetime">&#39;a</span> <span class="ident">Arc</span><span class="op">&lt;</span><span class="ident">FileMap</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">Links</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
+        <span class="ident">Links</span> {
+            <span class="ident">events</span>: <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="ident">file</span>.<span class="ident">src</span>().<span class="ident">as_ref</span>()).<span class="ident">into_offset_iter</span>(),
+            <span class="ident">file</span>,
+            <span class="ident">base_offset</span>: <span class="ident">ByteOffset</span>(<span class="ident">i64</span>::<span class="ident">from</span>(<span class="ident">file</span>.<span class="ident">span</span>().<span class="ident">start</span>().<span class="number">0</span>)),
+        }
     }
 }
 
-<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Ord</span> <span class="kw">for</span> <span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
-    <span class="kw">fn</span> <span class="ident">cmp</span>(<span class="kw-2">&amp;</span><span class="self">self</span>, <span class="ident">other</span>: <span class="kw-2">&amp;</span><span class="ident">Link</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span>) <span class="op">-&gt;</span> <span class="ident">Ordering</span> {
-        <span class="self">self</span>.<span class="ident">url</span>.<span class="ident">cmp</span>(<span class="kw-2">&amp;</span><span class="ident">other</span>.<span class="ident">url</span>)
-    }
-}
+<span class="kw">impl</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> <span class="ident">Iterator</span> <span class="kw">for</span> <span class="ident">Links</span><span class="op">&lt;</span><span class="lifetime">&#39;a</span><span class="op">&gt;</span> {
+    <span class="kw">type</span> <span class="ident">Item</span> <span class="op">=</span> <span class="ident">Link</span>;
 
+    <span class="kw">fn</span> <span class="ident">next</span>(<span class="kw-2">&amp;</span><span class="kw-2">mut</span> <span class="self">self</span>) <span class="op">-&gt;</span> <span class="prelude-ty">Option</span><span class="op">&lt;</span><span class="self">Self</span>::<span class="ident">Item</span><span class="op">&gt;</span> {
+        <span class="kw">while</span> <span class="kw">let</span> <span class="prelude-val">Some</span>((<span class="ident">event</span>, <span class="ident">range</span>)) <span class="op">=</span> <span class="self">self</span>.<span class="ident">events</span>.<span class="ident">next</span>() {
+            <span class="kw">match</span> <span class="ident">event</span> {
+                <span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">Tag</span>::<span class="ident">Link</span>(<span class="kw">_</span>, <span class="ident">dest</span>, <span class="kw">_</span>))
+                <span class="op">|</span> <span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">Tag</span>::<span class="ident">Image</span>(<span class="kw">_</span>, <span class="ident">dest</span>, <span class="kw">_</span>)) <span class="op">=&gt;</span> {
+                    <span class="ident">log</span>::<span class="macro">trace</span><span class="macro">!</span>(
+                        <span class="string">&quot;Found \&quot;{}\&quot; at {}..{}&quot;</span>,
+                        <span class="ident">dest</span>,
+                        <span class="ident">range</span>.<span class="ident">start</span>,
+                        <span class="ident">range</span>.<span class="ident">end</span>
+                    );
 
-<span class="doccomment">/// Find all the links in a particular chapter.</span>
-<span class="kw">pub</span> <span class="kw">fn</span> <span class="ident">collect_links</span>(<span class="ident">ch</span>: <span class="kw-2">&amp;</span><span class="ident">Chapter</span>) <span class="op">-&gt;</span> <span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Link</span><span class="op">&gt;</span> {
-    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">links</span> <span class="op">=</span> <span class="ident">Vec</span>::<span class="ident">new</span>();
-    <span class="kw">let</span> <span class="kw-2">mut</span> <span class="ident">parser</span> <span class="op">=</span> <span class="ident">Parser</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">ch</span>.<span class="ident">content</span>);
+                    <span class="kw">match</span> <span class="ident">Link</span>::<span class="ident">parse</span>(
+                        <span class="kw-2">&amp;</span><span class="ident">dest</span>,
+                        <span class="ident">range</span>.<span class="ident">clone</span>(),
+                        <span class="ident">Arc</span>::<span class="ident">clone</span>(<span class="kw-2">&amp;</span><span class="self">self</span>.<span class="ident">file</span>),
+                        <span class="self">self</span>.<span class="ident">base_offset</span>,
+                    ) {
+                        <span class="prelude-val">Ok</span>(<span class="ident">link</span>) <span class="op">=&gt;</span> <span class="kw">return</span> <span class="prelude-val">Some</span>(<span class="ident">link</span>),
+                        <span class="prelude-val">Err</span>(<span class="ident">e</span>) <span class="op">=&gt;</span> {
+                            <span class="kw">let</span> <span class="ident">line</span> <span class="op">=</span> <span class="self">self</span>
+                                .<span class="ident">file</span>
+                                .<span class="ident">find_line</span>(
+                                    <span class="ident">ByteIndex</span>(<span class="ident">range</span>.<span class="ident">start</span> <span class="kw">as</span> <span class="ident">u32</span>)
+                                        <span class="op">+</span> <span class="self">self</span>.<span class="ident">base_offset</span>,
+                                )
+                                .<span class="ident">expect</span>(
+                                    <span class="string">&quot;The span should always be in this file&quot;</span>,
+                                );
+                            <span class="ident">log</span>::<span class="macro">warn</span><span class="macro">!</span>( <span class="string">&quot;Unable to parse \&quot;{}\&quot; as a URI on line {}: {}&quot;</span>, <span class="ident">dest</span>, <span class="ident">line</span>.<span class="ident">number</span>(), <span class="ident">e</span>);
 
-    <span class="kw">while</span> <span class="kw">let</span> <span class="prelude-val">Some</span>(<span class="ident">event</span>) <span class="op">=</span> <span class="ident">parser</span>.<span class="ident">next</span>() {
-        <span class="kw">match</span> <span class="ident">event</span> {
-            <span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">Tag</span>::<span class="ident">Link</span>(<span class="kw">_</span>, <span class="ident">dest</span>, <span class="kw">_</span>)) <span class="op">|</span> <span class="ident">Event</span>::<span class="ident">Start</span>(<span class="ident">Tag</span>::<span class="ident">Image</span>(<span class="kw">_</span>, <span class="ident">dest</span>, <span class="kw">_</span>)) <span class="op">=&gt;</span> {
-                <span class="kw">let</span> <span class="ident">link</span> <span class="op">=</span> <span class="ident">Link</span> {
-                    <span class="ident">url</span>: <span class="ident">dest</span>.<span class="ident">to_string</span>(),
-                    <span class="ident">offset</span>: <span class="ident">parser</span>.<span class="ident">get_offset</span>(),
-                    <span class="ident">chapter</span>: <span class="ident">ch</span>,
-                };
-
-                <span class="macro">trace</span><span class="macro">!</span>(<span class="string">&quot;Found {}&quot;</span>, <span class="ident">link</span>);
-                <span class="ident">links</span>.<span class="ident">push</span>(<span class="ident">link</span>);
+                            <span class="kw">continue</span>;
+                        },
+                    }
+                },
+                <span class="kw">_</span> <span class="op">=&gt;</span> {},
             }
-            <span class="kw">_</span> <span class="op">=&gt;</span> {}
         }
-    }
-    
-    <span class="comment">// Remove duplicate links</span>
-    <span class="ident">links</span>.<span class="ident">sort_unstable</span>();
-    <span class="ident">links</span>.<span class="ident">dedup</span>();
 
-    <span class="ident">links</span>
+        <span class="prelude-val">None</span>
+    }
 }
 
 <span class="attribute">#[<span class="ident">cfg</span>(<span class="ident">test</span>)]</span>
 <span class="kw">mod</span> <span class="ident">tests</span> {
     <span class="kw">use</span> <span class="kw">super</span>::<span class="kw-2">*</span>;
-    <span class="kw">use</span> <span class="ident">mdbook</span>::<span class="ident">book</span>::<span class="ident">Chapter</span>;
+    <span class="kw">use</span> <span class="ident">codespan</span>::<span class="ident">FileName</span>;
 
     <span class="attribute">#[<span class="ident">test</span>]</span>
-    <span class="kw">fn</span> <span class="ident">find_links_in_chapter</span>() {
-        <span class="kw">let</span> <span class="ident">src</span> <span class="op">=</span> <span class="string">&quot;[Reference other chapter](index.html) and [Google](https://google.com)&quot;</span>;
-        <span class="kw">let</span> <span class="ident">ch</span> <span class="op">=</span> <span class="ident">Chapter</span>::<span class="ident">new</span>(<span class="string">&quot;Foo&quot;</span>, <span class="ident">src</span>.<span class="ident">to_string</span>(), <span class="string">&quot;index.md&quot;</span>, <span class="ident">Vec</span>::<span class="ident">new</span>());
+    <span class="kw">fn</span> <span class="ident">detect_the_most_basic_link</span>() {
+        <span class="kw">let</span> <span class="ident">src</span> <span class="op">=</span>
+            <span class="string">&quot;This is a link to [nowhere](http://doesnt.exist/)&quot;</span>.<span class="ident">to_string</span>();
+        <span class="kw">let</span> <span class="ident">file</span> <span class="op">=</span> <span class="ident">Arc</span>::<span class="ident">new</span>(<span class="ident">FileMap</span>::<span class="ident">new</span>(<span class="ident">FileName</span>::<span class="ident">virtual_</span>(<span class="string">&quot;whatever&quot;</span>), <span class="ident">src</span>));
+        <span class="kw">let</span> <span class="ident">link</span>: <span class="ident">Uri</span> <span class="op">=</span> <span class="string">&quot;http://doesnt.exist/&quot;</span>.<span class="ident">parse</span>().<span class="ident">unwrap</span>();
 
-        <span class="kw">let</span> <span class="ident">should_be</span> <span class="op">=</span> <span class="macro">vec</span><span class="macro">!</span>[
-            <span class="ident">Link</span> {
-                <span class="ident">url</span>: <span class="ident">String</span>::<span class="ident">from</span>(<span class="string">&quot;https://google.com&quot;</span>),
-                <span class="ident">offset</span>: <span class="number">43</span>,
-                <span class="ident">chapter</span>: <span class="kw-2">&amp;</span><span class="ident">ch</span>,
-            },
-            <span class="ident">Link</span> {
-                <span class="ident">url</span>: <span class="ident">String</span>::<span class="ident">from</span>(<span class="string">&quot;index.html&quot;</span>),
-                <span class="ident">offset</span>: <span class="number">1</span>,
-                <span class="ident">chapter</span>: <span class="kw-2">&amp;</span><span class="ident">ch</span>,
-            },
-        ];
+        <span class="kw">let</span> <span class="ident">got</span>: <span class="ident">Vec</span><span class="op">&lt;</span><span class="ident">Link</span><span class="op">&gt;</span> <span class="op">=</span> <span class="ident">Links</span>::<span class="ident">new</span>(<span class="kw-2">&amp;</span><span class="ident">file</span>).<span class="ident">collect</span>();
 
-        <span class="kw">let</span> <span class="ident">got</span> <span class="op">=</span> <span class="ident">collect_links</span>(<span class="kw-2">&amp;</span><span class="ident">ch</span>);
+        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">got</span>.<span class="ident">len</span>(), <span class="number">1</span>);
 
-        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">got</span>, <span class="ident">should_be</span>);
+        <span class="comment">// Depends on https://github.com/raphlinus/pulldown-cmark/issues/378</span>
+        <span class="comment">// let start = ByteOffset(file.span().start().to_usize() as i64);</span>
+        <span class="comment">// let should_be = Link {</span>
+        <span class="comment">//     url: link,</span>
+        <span class="comment">//     span: ByteSpan::new(ByteIndex(19) + start, ByteIndex(20) start),</span>
+        <span class="comment">// };</span>
+        <span class="comment">// assert_eq!(got[0], should_be);</span>
+        <span class="macro">assert_eq</span><span class="macro">!</span>(<span class="ident">got</span>[<span class="number">0</span>].<span class="ident">uri</span>, <span class="ident">link</span>);
     }
 }
 </pre></div>
